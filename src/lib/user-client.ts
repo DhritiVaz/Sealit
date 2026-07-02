@@ -43,6 +43,11 @@ export async function fetchUserProfile(): Promise<OnboardingProfile | null> {
   }
 }
 
+export async function resolvePostAuthPath(): Promise<string> {
+  const profile = await fetchUserProfile();
+  return profile?.completed ? "/feed" : "/onboarding";
+}
+
 export async function saveUserProfile(profile: OnboardingProfile): Promise<boolean> {
   const res = await authFetch("/api/user/profile", {
     method: "PUT",

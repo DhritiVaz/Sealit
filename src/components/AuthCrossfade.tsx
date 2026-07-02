@@ -68,6 +68,7 @@ export function AuthCrossfade({ children }: { children: ReactNode }) {
         style={{
           opacity: visible ? 1 : 0,
           transitionDuration: `${FADE_MS}ms`,
+          pointerEvents: visible ? "auto" : "none",
         }}
       >
         {current.node}

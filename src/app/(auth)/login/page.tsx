@@ -7,7 +7,8 @@ import { AuthBoMobile } from "@/components/AuthBoPanel";
 import { AuthHeader } from "@/components/AuthShell";
 import { useBoExcited } from "@/components/BoContext";
 import { PasswordInput } from "@/components/PasswordInput";
-import { POST_LOGIN_PATH, signInWithEmail } from "@/lib/auth";
+import { signInWithEmail } from "@/lib/auth";
+import { resolvePostAuthPath } from "@/lib/user-client";
 
 function LoginForm() {
   const router = useRouter();
@@ -28,7 +29,8 @@ function LoginForm() {
 
     try {
       await signInWithEmail(email, password);
-      router.push(POST_LOGIN_PATH);
+      const next = await resolvePostAuthPath();
+      router.push(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not sign in.");
     } finally {
@@ -101,7 +103,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<div className="min-h-[252px] animate-pulse rounded-lg bg-surface-muted" />}>
       <LoginForm />
     </Suspense>
   );

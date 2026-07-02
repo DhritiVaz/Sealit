@@ -49,32 +49,42 @@ export default function OnboardingPage() {
         null;
 
       if (provider === "github" && githubUsername) {
-        // GitHub user — auto-build profile from their repos
         setGithubUsername(githubUsername);
         try {
           const result = await analyzeLinks([`https://github.com/${githubUsername}`]);
           const finalStack = result?.stack ?? [];
           const finalDomains = result?.domains ?? [];
-          await saveUserProfile({
-            stack: finalStack,
-            domains: finalDomains,
-            goal: "side_project",
-            completed: true,
-            github_username: githubUsername,
-            display_name: result?.display_name ?? user.user_metadata?.full_name ?? undefined,
-            bio: result?.bio ?? undefined,
-            location: result?.location ?? undefined,
-            avatar_url: result?.avatar_url ?? user.user_metadata?.avatar_url ?? undefined,
-            website: result?.website ?? undefined,
-            links: result?.links ?? undefined,
-            certifications: result?.certifications ?? undefined,
-            experience: result?.experience ?? undefined,
-            education: result?.education ?? undefined,
-          });
-          syncGitHubProjects(githubUsername).catch(() => {});
-          router.push("/feed");
+
+          if (finalStack.length > 0 || finalDomains.length > 0) {
+            const saved = await saveUserProfile({
+              stack: finalStack,
+              domains: finalDomains,
+              goal: "side_project",
+              completed: true,
+              github_username: githubUsername,
+              display_name: result?.display_name ?? user.user_metadata?.full_name ?? undefined,
+              bio: result?.bio ?? undefined,
+              location: result?.location ?? undefined,
+              avatar_url: result?.avatar_url ?? user.user_metadata?.avatar_url ?? undefined,
+              website: result?.website ?? undefined,
+              linkedin_url: result?.linkedin_url ?? undefined,
+              portfolio_url: result?.portfolio_url ?? undefined,
+              links: result?.links ?? [`https://github.com/${githubUsername}`],
+              certifications: result?.certifications ?? undefined,
+              experience: result?.experience ?? undefined,
+              education: result?.education ?? undefined,
+            });
+            if (saved) {
+              syncGitHubProjects(githubUsername).catch(() => {});
+              router.push("/feed");
+              return;
+            }
+          }
+
+          setLinks(`https://github.com/${githubUsername}`);
+          setMode("links");
         } catch {
-          // Fall back to manual link paste if auto-setup fails
+          setLinks(`https://github.com/${githubUsername}`);
           setMode("links");
         }
       } else {
@@ -118,7 +128,7 @@ export default function OnboardingPage() {
 
         // Auto-save and go to feed — no manual chip steps needed
         setSaving(true);
-        await saveUserProfile({
+        const saved = await saveUserProfile({
           stack: finalStack,
           domains: finalDomains,
           goal: "side_project",
@@ -136,6 +146,10 @@ export default function OnboardingPage() {
           experience: result.experience ?? undefined,
           education: result.education ?? undefined,
         });
+        if (!saved) {
+          setAnalyzeError("Could not save your profile. Try filling it in manually.");
+          return;
+        }
         if (result.github_username) {
           syncGitHubProjects(result.github_username).catch(() => {});
         }
@@ -154,7 +168,8 @@ export default function OnboardingPage() {
 
   async function finishManual() {
     if (!goal) return;
-    await saveUserProfile({ stack, domains, goal, completed: true, github_username: githubUsername ?? undefined });
+    const saved = await saveUserProfile({ stack, domains, goal, completed: true, github_username: githubUsername ?? undefined });
+    if (!saved) return;
     if (githubUsername) syncGitHubProjects(githubUsername).catch(() => {});
     router.push("/feed");
   }

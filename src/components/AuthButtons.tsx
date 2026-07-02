@@ -25,7 +25,7 @@ export function OAuthButtons({
         onClick={() => handleOAuth("google")}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
-        className="auth-btn-google mt-4"
+        className="auth-btn-google"
       >
         <OAuthIconSlot>
           <GoogleIcon />

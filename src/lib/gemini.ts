@@ -1,9 +1,10 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import type { BuildIdea, RawPost, StructuredProblem } from "./types";
 
-// Use gemini-2.0-flash-lite by default — it has a generous free tier (1M tokens/day).
+// Use gemini-2.5-flash-lite by default — it has a generous free tier and is
+// cheap enough to avoid the monthly spending cap under normal scrape volume.
 // Override with GEMINI_MODEL=gemini-2.5-flash in .env.local for higher quality.
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite";
+export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite";
 
 function getModel() {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -72,7 +73,7 @@ export async function structureProblem(
   } catch (err) {
     const msg = String(err);
     if (msg.includes("429") || msg.includes("spending cap") || msg.includes("quota")) {
-      throw new Error(`Gemini API limit hit (${msg.includes("spending cap") ? "monthly spending cap exceeded — go to ai.studio/spend to increase it, or set GEMINI_MODEL=gemini-2.0-flash-lite" : "rate limited"})`);
+      throw new Error(`Gemini API limit hit (${msg.includes("spending cap") ? "monthly spending cap exceeded — go to ai.studio/spend to increase it" : "rate limited"})`);
     }
     console.error("Gemini structure error:", err);
     return null;

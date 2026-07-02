@@ -47,10 +47,3 @@ export const GOAL_OPTIONS = [
   { id: "hackathon" as const, label: "Hackathon" },
   { id: "startup" as const, label: "Startup" },
 ];
-
-export const STORAGE_KEYS = {
-  auth: "sealit_auth",
-  onboarding: "sealit_onboarding",
-  saved: "sealit_saved",
-  building: "sealit_building",
-};

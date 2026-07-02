@@ -130,8 +130,7 @@ export async function runScrapePipeline(): Promise<{
 
   if (geminiBlocked) {
     errors.unshift(
-      "Gemini API spending cap hit. Go to ai.studio/spend to increase your cap, " +
-      "or set GEMINI_MODEL=gemini-2.0-flash-lite in .env.local for the free-tier model."
+      "Gemini API spending cap hit. Go to ai.studio/spend to increase your cap."
     );
   }
 

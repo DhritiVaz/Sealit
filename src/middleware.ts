@@ -1,8 +1,23 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
+import { POST_SIGNUP_PATH } from "@/lib/auth-paths";
 
-const PROTECTED = ["/feed", "/building", "/saved", "/profile", "/project", "/problem", "/onboarding"];
+const PROTECTED = ["/feed", "/building", "/saved", "/profile", "/project", "/problem"];
 const AUTH_PAGES = ["/login", "/signup", "/forgot-password"];
+const ONBOARDING_PATH = POST_SIGNUP_PATH;
+
+async function needsOnboarding(
+  supabase: ReturnType<typeof createServerClient>,
+  userId: string
+): Promise<boolean> {
+  const { data } = await supabase
+    .from("user_profiles")
+    .select("completed")
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  return !data?.completed;
+}
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -31,15 +46,32 @@ export async function middleware(request: NextRequest) {
 
   const isProtected = PROTECTED.some((p) => pathname.startsWith(p));
   const isAuthPage = AUTH_PAGES.some((p) => pathname.startsWith(p));
+  const isOnboarding = pathname.startsWith(ONBOARDING_PATH);
 
   // Unauthenticated user hitting a protected page → send to login
-  if (!user && isProtected) {
+  if (!user && (isProtected || isOnboarding)) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  // Authenticated user hitting an auth page → send to feed
-  if (user && isAuthPage) {
-    return NextResponse.redirect(new URL("/feed", request.url));
+  if (user) {
+    const incomplete = await needsOnboarding(supabase, user.id);
+
+    // Authenticated but onboarding incomplete → force onboarding
+    if (incomplete && isProtected) {
+      return NextResponse.redirect(new URL(ONBOARDING_PATH, request.url));
+    }
+
+    // Onboarding already done → skip onboarding page
+    if (!incomplete && isOnboarding) {
+      return NextResponse.redirect(new URL("/feed", request.url));
+    }
+
+    // Authenticated user hitting an auth page → send to the right destination
+    if (isAuthPage) {
+      return NextResponse.redirect(
+        new URL(incomplete ? ONBOARDING_PATH : "/feed", request.url)
+      );
+    }
   }
 
   return supabaseResponse;

@@ -1,8 +1,42 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import type { ProjectAnalysis } from "./types";
 import { STACK_OPTIONS, DOMAIN_OPTIONS } from "./constants";
+import { DEFAULT_GEMINI_MODEL } from "./gemini";
 
-const DEFAULT_MODEL = "gemini-2.5-flash-lite";
+const STACK_ALIASES: Record<string, string> = {
+  javascript: "TypeScript",
+  js: "TypeScript",
+  ts: "TypeScript",
+  node: "Node.js",
+  "node.js": "Node.js",
+  nextjs: "Next.js",
+  "next.js": "Next.js",
+  postgres: "PostgreSQL",
+  postgresql: "PostgreSQL",
+  ml: "AI/ML",
+  "machine learning": "AI/ML",
+  flutter: "Flutter",
+  golang: "Go",
+};
+
+function normalizeStackItem(value: string): string | null {
+  const trimmed = value.trim();
+  const direct = STACK_OPTIONS.find((s) => s.toLowerCase() === trimmed.toLowerCase());
+  if (direct) return direct;
+
+  const alias = STACK_ALIASES[trimmed.toLowerCase()];
+  if (alias && STACK_OPTIONS.includes(alias)) return alias;
+
+  return null;
+}
+
+function normalizeDomainItem(value: string): string | null {
+  const trimmed = value.trim();
+  return DOMAIN_OPTIONS.find((d) => d.toLowerCase() === trimmed.toLowerCase()) ?? null;
+}
+
+// Capacity-only fallback (503/overloaded), distinct from the billing-cap
+// fallback in gemini.ts — this model is never the default, only a backstop.
 const FALLBACK_MODEL = "gemini-2.0-flash";
 
 function makeModel(apiKey: string, modelName: string) {
@@ -15,7 +49,7 @@ function getApiKey(): string | null {
 }
 
 function preferredModel(): string {
-  return process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
+  return process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
 }
 
 function isCapacityError(err: unknown): boolean {
@@ -148,8 +182,12 @@ Return ONLY valid JSON:
       education?: string;
     };
     return {
-      stack: (parsed.stack ?? []).filter((s) => STACK_OPTIONS.includes(s)),
-      domains: (parsed.domains ?? []).filter((d) => DOMAIN_OPTIONS.includes(d)),
+      stack: (parsed.stack ?? [])
+        .map((s) => normalizeStackItem(s))
+        .filter((s): s is string => Boolean(s)),
+      domains: (parsed.domains ?? [])
+        .map((d) => normalizeDomainItem(d))
+        .filter((d): d is string => Boolean(d)),
       certifications: parsed.certifications ?? [],
       experience: parsed.experience ?? "",
       education: parsed.education ?? "",

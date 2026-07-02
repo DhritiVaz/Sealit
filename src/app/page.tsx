@@ -75,7 +75,7 @@ function PreviewCard({ problem }: { problem: Problem }) {
 }
 
 const STATS = [
-  { value: "30 min", label: "Scrape interval" },
+  { value: "Daily", label: "Scrape schedule" },
   { value: "24h", label: "Fresh problem window" },
   { value: "3", label: "AI build ideas per card" },
   { value: "6+", label: "Problem domains" },
@@ -139,7 +139,7 @@ const PERSONAS = [
 const FAQ = [
   {
     q: "Where do problems come from?",
-    a: "We scrape r/SomebodyMakeThis, r/startups, and Ask HN every 30 minutes. Raw posts are structured by Gemini into problem cards with headline, domain, difficulty, and context.",
+    a: "We scrape r/SomebodyMakeThis, r/startups, and Ask HN daily. Raw posts are structured by Gemini into problem cards with headline, domain, difficulty, and context.",
   },
   {
     q: "How is this different from browsing Reddit?",
@@ -201,7 +201,7 @@ export default function LandingPage() {
           <div className="flex items-center gap-16">
             <div className="min-w-0 flex-1">
               <div className="mb-7 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                Real Problems · Real Builders · Every 30 Minutes
+                Real Problems · Real Builders · Fresh Daily
               </div>
               <h1 className="mb-8 text-[76px] font-extrabold leading-[0.93] tracking-tight text-foreground">
                 Build things
@@ -242,7 +242,7 @@ export default function LandingPage() {
               {
                 n: "01",
                 title: "We scrape real gaps.",
-                desc: "Every 30 minutes, we pull fresh posts from r/SomebodyMakeThis, r/startups, and Ask HN — then Gemini structures them into problem cards.",
+                desc: "Every day, we pull fresh posts from r/SomebodyMakeThis, r/startups, and Ask HN — then Gemini structures them into problem cards.",
               },
               {
                 n: "02",
@@ -505,7 +505,7 @@ export default function LandingPage() {
             <div>
               <span className="logo text-[15px] font-bold tracking-tight">Sealit</span>
               <p className="mt-2 max-w-[280px] text-[13px] leading-relaxed text-[#BBBBBA]">
-                Problems worth building. Scraped every 30 minutes, matched to your stack.
+                Problems worth building. Scraped daily, matched to your stack.
               </p>
             </div>
             <div className="flex gap-16">

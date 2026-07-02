@@ -4,6 +4,7 @@ import {
   fetchGitHubUser,
   fetchGitHubRepos,
   buildRepoSummary,
+  inferProfileFromRepos,
 } from "@/lib/github";
 import { extractProfileFromLinks } from "@/lib/project-analysis";
 
@@ -65,8 +66,17 @@ export async function POST(req: NextRequest) {
 
   const repoSummary = repos.length > 0 ? buildRepoSummary(repos) : "";
 
-  const { stack, domains, certifications, experience, education } =
-    await extractProfileFromLinks(validLinks, repoSummary, portfolioText);
+  const extracted = await extractProfileFromLinks(validLinks, repoSummary, portfolioText);
+  let stack = extracted.stack;
+  let domains = extracted.domains;
+  const { certifications, experience, education } = extracted;
+
+  // Fallback: infer from GitHub repo data when Gemini returns empty
+  if (repos.length > 0 && (stack.length === 0 || domains.length === 0)) {
+    const inferred = inferProfileFromRepos(repos);
+    if (stack.length === 0) stack = inferred.stack;
+    if (domains.length === 0) domains = inferred.domains;
+  }
 
   return NextResponse.json({
     stack,

@@ -83,14 +83,23 @@ export function LandingAuthTransitionProvider({
   const [handoffBoSize, setHandoffBoSize] = useState<number | null>(null);
   const [suppressAuthBo, setSuppressAuthBo] = useState(false);
   const navigating = useRef(false);
+  const safetyTimer = useRef<number | null>(null);
+
+  const clearSafetyTimer = useCallback(() => {
+    if (safetyTimer.current) {
+      window.clearTimeout(safetyTimer.current);
+      safetyTimer.current = null;
+    }
+  }, []);
 
   const finish = useCallback(() => {
+    clearSafetyTimer();
     slideX.set("0vw");
     setIsSliding(false);
     setTargetHref(null);
     navigating.current = false;
     document.documentElement.classList.remove("slide-active");
-  }, [slideX]);
+  }, [slideX, clearSafetyTimer]);
 
   const clearFlyingBo = useCallback(() => {
     setFlyingBoVisible(false);
@@ -103,6 +112,19 @@ export function LandingAuthTransitionProvider({
   useEffect(() => {
     if (!isAuthPath(pathname)) setHandoffBoSize(null);
   }, [pathname]);
+
+  // Never leave the slide overlay on screen once an auth route is active.
+  useEffect(() => {
+    if (!isAuthPath(pathname)) return;
+
+    document.documentElement.classList.remove("slide-active");
+
+    if (isSliding) {
+      finish();
+      setSuppressAuthBo(false);
+      clearFlyingBo();
+    }
+  }, [pathname, isSliding, finish, clearFlyingBo]);
 
   const startTransition = useCallback(
     (href: string) => {
@@ -158,8 +180,20 @@ export function LandingAuthTransitionProvider({
           router.push(href);
         },
       });
+
+      clearSafetyTimer();
+      safetyTimer.current = window.setTimeout(() => {
+        if (!navigating.current) {
+          navigating.current = true;
+          setFromLandingSlide(true);
+          router.push(href);
+        }
+        finish();
+        setSuppressAuthBo(false);
+        clearFlyingBo();
+      }, (LANDING_AUTH_DURATION + 0.75) * 1000);
     },
-    [router, slideX, boX, boY]
+    [router, slideX, boX, boY, finish, clearFlyingBo, clearSafetyTimer]
   );
 
   useEffect(() => {
@@ -196,7 +230,7 @@ export function LandingAuthTransitionProvider({
           <div className="pointer-events-none fixed inset-0 z-[499] overflow-hidden" aria-hidden />
           <motion.div
             data-auth-slide-panel
-            className="fixed inset-y-0 z-[500] w-screen overflow-hidden bg-background will-change-transform"
+            className="pointer-events-none fixed inset-y-0 z-[500] w-screen overflow-hidden bg-background will-change-transform"
             style={{ left: "100vw", x: slideX }}
             aria-hidden
           >

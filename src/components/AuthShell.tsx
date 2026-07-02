@@ -33,7 +33,7 @@ export function AuthShell({
             {aside}
           </aside>
         ) : null}
-        <div className="flex flex-1 items-center justify-center px-6 py-12 lg:py-16">
+        <div className="relative z-10 flex flex-1 items-center justify-center px-6 py-12 lg:py-16">
           <div className="w-full max-w-[440px]">{children}</div>
         </div>
       </div>

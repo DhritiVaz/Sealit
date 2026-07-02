@@ -131,6 +131,33 @@ function toForm(p: OnboardingProfile | null, u: User | null): EditForm {
   };
 }
 
+function mergeAnalyzeResult(
+  base: OnboardingProfile,
+  result: NonNullable<Awaited<ReturnType<typeof analyzeLinks>>>
+): OnboardingProfile {
+  return {
+    ...base,
+    stack: result.stack.length > 0 ? result.stack : base.stack,
+    domains: result.domains.length > 0 ? result.domains : base.domains,
+    display_name: base.display_name ?? result.display_name ?? undefined,
+    bio: base.bio ?? result.bio ?? undefined,
+    location: base.location ?? result.location ?? undefined,
+    avatar_url: base.avatar_url ?? result.avatar_url ?? undefined,
+    website: base.website ?? result.website ?? undefined,
+    linkedin_url: base.linkedin_url ?? result.linkedin_url ?? undefined,
+    portfolio_url: base.portfolio_url ?? result.portfolio_url ?? undefined,
+    links: result.links.length > 0 ? result.links : base.links,
+    github_username: base.github_username ?? result.github_username ?? undefined,
+    certifications: base.certifications ?? (result.certifications.length > 0 ? result.certifications : undefined),
+    experience: base.experience ?? (result.experience || undefined),
+    education: base.education ?? (result.education || undefined),
+  };
+}
+
+function formatLinkLabel(url: string): string {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+
 const inp = "w-full rounded-lg border border-border bg-surface-subtle px-3.5 py-2.5 text-[14px] text-foreground placeholder:text-muted/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20";
 const ta = `${inp} resize-none`;
 const lbl = "mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-muted";
@@ -169,17 +196,8 @@ export default function ProfilePage() {
         setDetectingStack(true);
         try {
           const result = await analyzeLinks([`https://github.com/${prof.github_username}`]);
-          if (result && (result.stack.length > 0 || result.domains.length > 0)) {
-            const updated: OnboardingProfile = {
-              ...prof,
-              stack: result.stack,
-              domains: result.domains,
-              display_name: prof.display_name ?? result.display_name ?? undefined,
-              bio: prof.bio ?? result.bio ?? undefined,
-              location: prof.location ?? result.location ?? undefined,
-              avatar_url: prof.avatar_url ?? result.avatar_url ?? undefined,
-              website: prof.website ?? result.website ?? undefined,
-            };
+          if (result && (result.stack.length > 0 || result.domains.length > 0 || result.linkedin_url || result.portfolio_url)) {
+            const updated = mergeAnalyzeResult(prof, result);
             await saveUserProfile(updated);
             setProfile(updated);
             setForm(toForm(updated, u));
@@ -222,16 +240,8 @@ export default function ProfilePage() {
         setDetectingStack(true);
         try {
           const result = await analyzeLinks([`https://github.com/${newGitHubUsername}`]);
-          if (result && (result.stack.length > 0 || result.domains.length > 0)) {
-            const withStack: OnboardingProfile = {
-              ...updated,
-              stack: result.stack,
-              domains: result.domains.length > 0 ? result.domains : updated.domains,
-              bio: updated.bio ?? result.bio ?? undefined,
-              location: updated.location ?? result.location ?? undefined,
-              avatar_url: updated.avatar_url ?? result.avatar_url ?? undefined,
-              website: updated.website ?? result.website ?? undefined,
-            };
+          if (result && (result.stack.length > 0 || result.domains.length > 0 || result.linkedin_url || result.portfolio_url)) {
+            const withStack = mergeAnalyzeResult(updated, result);
             await saveUserProfile(withStack);
             setProfile(withStack);
             setForm((f) => ({ ...f, stack: withStack.stack, domains: withStack.domains }));
@@ -277,14 +287,27 @@ export default function ProfilePage() {
   const goalLabel = GOAL_OPTIONS.find((g) => g.id === profile?.goal)?.label;
 
   const extLinks: { href: string; icon: React.ReactNode; label: string }[] = [];
+  const seenLinks = new Set<string>();
+
+  function addLink(href: string, icon: React.ReactNode, label: string) {
+    if (!href || seenLinks.has(href)) return;
+    seenLinks.add(href);
+    extLinks.push({ href, icon, label });
+  }
+
   if (profile?.github_username)
-    extLinks.push({ href: `https://github.com/${profile.github_username}`, icon: <GHIcon />, label: "GitHub" });
+    addLink(`https://github.com/${profile.github_username}`, <GHIcon />, "GitHub");
   if (profile?.linkedin_url)
-    extLinks.push({ href: profile.linkedin_url, icon: <LIIcon />, label: "LinkedIn" });
+    addLink(profile.linkedin_url, <LIIcon />, "LinkedIn");
   if (profile?.website)
-    extLinks.push({ href: profile.website, icon: <WebIcon />, label: profile.website.replace(/^https?:\/\//, "").replace(/\/$/, "") });
+    addLink(profile.website, <WebIcon />, formatLinkLabel(profile.website));
   else if (profile?.portfolio_url)
-    extLinks.push({ href: profile.portfolio_url, icon: <WebIcon />, label: profile.portfolio_url.replace(/^https?:\/\//, "").replace(/\/$/, "") });
+    addLink(profile.portfolio_url, <WebIcon />, formatLinkLabel(profile.portfolio_url));
+
+  for (const url of profile?.links ?? []) {
+    if (url.includes("github.com") || url.includes("linkedin.com")) continue;
+    addLink(url, <WebIcon />, formatLinkLabel(url));
+  }
 
   const hasCerts = (profile?.certifications ?? []).length > 0;
   const hasExp = !!profile?.experience;
@@ -516,10 +539,11 @@ export default function ProfilePage() {
                             setDetectingStack(true);
                             try {
                               const result = await analyzeLinks([`https://github.com/${profile.github_username}`]);
-                              if (result && result.stack.length > 0) {
-                                const withStack: OnboardingProfile = { ...profile, stack: result.stack, domains: result.domains.length > 0 ? result.domains : profile.domains };
+                              if (result && (result.stack.length > 0 || result.domains.length > 0)) {
+                                const withStack = mergeAnalyzeResult(profile, result);
                                 await saveUserProfile(withStack);
                                 setProfile(withStack);
+                                setForm(toForm(withStack, user));
                               }
                             } catch { /* silent */ }
                             setDetectingStack(false);

@@ -2,7 +2,6 @@
 
 import { POST_LOGIN_PATH, POST_SIGNUP_PATH } from "./auth-paths";
 import { getSupabaseBrowser } from "./supabase-browser";
-import { setAuth } from "./storage";
 
 export { POST_LOGIN_PATH, POST_SIGNUP_PATH } from "./auth-paths";
 
@@ -39,7 +38,6 @@ export async function signInWithEmail(email: string, password: string) {
   });
 
   if (error) throw error;
-  setAuth(true);
 }
 
 export async function signUpWithEmail(email: string, password: string) {
@@ -54,10 +52,6 @@ export async function signUpWithEmail(email: string, password: string) {
   });
 
   if (error) throw error;
-
-  if (data.session) {
-    setAuth(true);
-  }
 
   return { needsConfirmation: !data.session };
 }
@@ -85,5 +79,4 @@ export async function signOut() {
   if (supabase) {
     await supabase.auth.signOut();
   }
-  setAuth(false);
 }
