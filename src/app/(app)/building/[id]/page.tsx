@@ -7,6 +7,7 @@ import { BuildProgressChecklist } from "@/components/BuildProgressChecklist";
 import { MentionCard } from "@/components/MentionCard";
 import {
   fetchBuildingProjects,
+  getAuthHeaders,
   updateBuildingStageRemote,
 } from "@/lib/user-client";
 import type { BuildStage, BuildingActivity, Problem } from "@/lib/types";
@@ -22,6 +23,7 @@ export default function BuildingDashboardPage() {
   const [startedAt, setStartedAt] = useState<string>("");
   const [stage, setStage] = useState<BuildStage>("idea");
   const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
 
@@ -36,6 +38,7 @@ export default function BuildingDashboardPage() {
       const building = (await fetchBuildingProjects()).find((b) => b.id === id);
 
       if (!building) {
+        setNotFound(true);
         setLoading(false);
         return;
       }
@@ -46,7 +49,8 @@ export default function BuildingDashboardPage() {
 
       async function load() {
         const res = await fetch(
-          `/api/building-activity/${id}?startedAt=${encodeURIComponent(started)}`
+          `/api/building-activity/${id}?startedAt=${encodeURIComponent(started)}`,
+          { headers: await getAuthHeaders() }
         );
         const data = await res.json();
         setProblem(data.problem);
@@ -65,8 +69,19 @@ export default function BuildingDashboardPage() {
   }, [id]);
 
   async function handleStageChange(next: BuildStage) {
-    await updateBuildingStageRemote(id, next);
-    setStage(next);
+    const ok = await updateBuildingStageRemote(id, next);
+    if (ok) setStage(next);
+  }
+
+  if (notFound) {
+    return (
+      <div className="py-20 text-center text-muted">
+        <p className="mb-4">You&apos;re not building this problem yet.</p>
+        <Link href="/feed" className="text-primary font-medium hover:underline">
+          ← Back to feed
+        </Link>
+      </div>
+    );
   }
 
   if (loading || !problem || !activity) {

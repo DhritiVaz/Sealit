@@ -3,6 +3,12 @@ import type { Problem } from "./types";
 
 let supabase: SupabaseClient | null = null;
 
+// Next.js 14 caches every server-side fetch GET by default. supabase-js uses fetch
+// under the hood, so without this the app serves stale profile/saved/building data
+// (e.g. a profile created after a first empty read keeps coming back as null).
+const noStoreFetch: typeof fetch = (input, init) =>
+  fetch(input, { ...init, cache: "no-store" });
+
 export function getSupabase(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key =
@@ -12,7 +18,7 @@ export function getSupabase(): SupabaseClient | null {
   if (!url || !key) return null;
 
   if (!supabase) {
-    supabase = createClient(url, key);
+    supabase = createClient(url, key, { global: { fetch: noStoreFetch } });
   }
   return supabase;
 }

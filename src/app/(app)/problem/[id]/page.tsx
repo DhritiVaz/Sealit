@@ -100,6 +100,7 @@ export default function ProblemDetailPage() {
   const [ideasError, setIdeasError] = useState<string | null>(null);
   const [loadingIdeas, setLoadingIdeas] = useState(false);
   const [showRaw, setShowRaw] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   useEffect(() => {
     async function load() {
@@ -151,10 +152,18 @@ export default function ProblemDetailPage() {
 
   async function toggleSave() {
     if (saved) {
-      await unsaveProblemRemote(id);
+      const ok = await unsaveProblemRemote(id);
+      if (!ok) {
+        setActionError("Could not remove from saved — please try again.");
+        return;
+      }
       setSaved(false);
     } else {
-      await saveProblemRemote(id);
+      const ok = await saveProblemRemote(id);
+      if (!ok) {
+        setActionError("Could not save problem — please try again.");
+        return;
+      }
       setSaved(true);
     }
     await refreshNavCounts();
@@ -162,7 +171,11 @@ export default function ProblemDetailPage() {
 
   async function handleBuild() {
     if (!building) {
-      await startBuildingRemote(id);
+      const result = await startBuildingRemote(id);
+      if (!result) {
+        setActionError("Could not start building — please try again.");
+        return;
+      }
       setBuilding(true);
       await refreshNavCounts();
     }
@@ -177,6 +190,22 @@ export default function ProblemDetailPage() {
 
   return (
     <div className="mx-auto flex max-w-[1100px] gap-8 px-6 py-8 lg:px-10">
+        {actionError && (
+          <div className="animate-slide-down fixed left-0 right-0 top-0 z-[200] px-4 pt-4">
+            <div className="mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-red-200 bg-white px-4 py-3 shadow-lg">
+              <div className="flex h-2 w-2 shrink-0 rounded-full bg-red-500" />
+              <p className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
+                {actionError}
+              </p>
+              <button
+                onClick={() => setActionError(null)}
+                className="shrink-0 text-[#BBBBBA] hover:text-foreground"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        )}
         <div className="min-w-0 flex-1">
           <div className="mb-6 flex items-center justify-between">
             <Link

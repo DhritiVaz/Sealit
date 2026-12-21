@@ -44,7 +44,11 @@ export default function ResetPasswordPage() {
       return;
     }
 
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
     supabase.auth.getSession().then(({ data }) => {
+      if (cancelled) return;
       if (data.session) {
         setReady(true);
         return;
@@ -55,11 +59,14 @@ export default function ResetPasswordPage() {
           setReady(true);
         }
       });
-
-      return () => {
-        listener.subscription.unsubscribe();
-      };
+      unsubscribe = () => listener.subscription.unsubscribe();
+      if (cancelled) unsubscribe();
     });
+
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {

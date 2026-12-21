@@ -33,6 +33,7 @@ function FeedContent() {
   const [emptyMessage, setEmptyMessage] = useState<string | null>(null);
   const [scraping, setScraping] = useState(false);
   const [setupMissing, setSetupMissing] = useState<string[]>([]);
+  const [actionError, setActionError] = useState<string | null>(null);
   const knownIds = useRef<Set<string>>(new Set());
   const pollRef = useRef<ReturnType<typeof setInterval>>();
   const autoScrapeAttempted = useRef(false);
@@ -165,14 +166,22 @@ function FeedContent() {
     e.preventDefault();
     e.stopPropagation();
     if (savedIds.has(id)) {
-      await unsaveProblemRemote(id);
+      const ok = await unsaveProblemRemote(id);
+      if (!ok) {
+        setActionError("Could not remove from saved — please try again.");
+        return;
+      }
       setSavedIds((prev) => {
         const next = new Set(prev);
         next.delete(id);
         return next;
       });
     } else {
-      await saveProblemRemote(id);
+      const ok = await saveProblemRemote(id);
+      if (!ok) {
+        setActionError("Could not save problem — please try again.");
+        return;
+      }
       setSavedIds((prev) => new Set([...Array.from(prev), id]));
     }
   }
@@ -181,7 +190,11 @@ function FeedContent() {
     e.preventDefault();
     e.stopPropagation();
     if (!buildingIds.has(id)) {
-      await startBuildingRemote(id);
+      const result = await startBuildingRemote(id);
+      if (!result) {
+        setActionError("Could not start building — please try again.");
+        return;
+      }
       setBuildingIds((prev) => new Set([...Array.from(prev), id]));
     }
     router.push(`/building/${id}`);
@@ -222,6 +235,23 @@ function FeedContent() {
           problem={newProblem}
           onDismiss={() => setNewProblem(null)}
         />
+      )}
+
+      {actionError && (
+        <div className="animate-slide-down fixed left-0 right-0 top-0 z-[200] px-4 pt-4">
+          <div className="mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-red-200 bg-white px-4 py-3 shadow-lg">
+            <div className="flex h-2 w-2 shrink-0 rounded-full bg-red-500" />
+            <p className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
+              {actionError}
+            </p>
+            <button
+              onClick={() => setActionError(null)}
+              className="shrink-0 text-[#BBBBBA] hover:text-foreground"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
       )}
 
       <FeedToolbar

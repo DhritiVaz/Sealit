@@ -84,9 +84,10 @@ const GENERIC_STACK = /general web|web development|your stack|modern stack|full.
 
 function stackCombo(stack: string[], index: number): string {
   const a = stack[index % stack.length];
+  if (stack.length === 1) return a;
   const b = stack[(index + 1) % stack.length];
   const c = stack[(index + 2) % stack.length];
-  return c && c !== b ? `${a} + ${b} + ${c}` : `${a} + ${b}`;
+  return c && c !== b && c !== a ? `${a} + ${b} + ${c}` : `${a} + ${b}`;
 }
 
 function sanitizeIdeas(ideas: BuildIdea[], stack: string[]): BuildIdea[] {

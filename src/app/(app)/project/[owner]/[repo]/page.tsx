@@ -86,7 +86,10 @@ export default function ProjectAnalyticsPage() {
     }
   }, [owner, repo]);
 
-  useEffect(() => { loadProject(); }, [loadProject]);
+  useEffect(() => {
+    autoTriggered.current = false;
+    loadProject();
+  }, [loadProject]);
 
   // Auto-analyse when page loads with no existing analysis
   useEffect(() => {

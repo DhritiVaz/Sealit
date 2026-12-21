@@ -37,6 +37,7 @@ export async function getUserProfile(userId: string): Promise<OnboardingProfile 
     .eq("user_id", userId)
     .maybeSingle();
 
+  if (error) console.error("getUserProfile error:", error);
   if (error || !data) return null;
 
   return {
@@ -72,8 +73,8 @@ export async function upsertUserProfile(
     .upsert(
       {
         user_id: userId,
-        stack: profile.stack,
-        domains: profile.domains,
+        stack: Array.from(new Set(profile.stack ?? [])),
+        domains: Array.from(new Set(profile.domains ?? [])),
         goal: profile.goal,
         completed: profile.completed,
         github_username: profile.github_username ?? null,

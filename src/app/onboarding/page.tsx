@@ -19,7 +19,6 @@ export default function OnboardingPage() {
   const [links, setLinks] = useState("");
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzeError, setAnalyzeError] = useState("");
-  const [, setDetected] = useState<{ stack: string[]; domains: string[] } | null>(null);
 
   // Manual flow state
   const [stack, setStack] = useState<string[]>([]);
@@ -124,7 +123,6 @@ export default function OnboardingPage() {
         if (result.github_username) setGithubUsername(result.github_username);
         const finalStack = result.stack;
         const finalDomains = result.domains;
-        setDetected({ stack: finalStack, domains: finalDomains });
 
         // Auto-save and go to feed — no manual chip steps needed
         setSaving(true);

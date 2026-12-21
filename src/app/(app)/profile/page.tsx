@@ -222,7 +222,7 @@ export default function ProfilePage() {
         age: form.age ? parseInt(form.age, 10) : undefined,
         bio: form.bio || undefined, location: form.location || undefined,
         avatar_url: form.avatar_url || undefined, website: form.website || undefined,
-        linkedin_url: form.linkedin_url.trim() || profile?.linkedin_url,
+        linkedin_url: form.linkedin_url.trim() || undefined,
         portfolio_url: profile?.portfolio_url,
         links: profile?.links,
         certifications: form.certifications

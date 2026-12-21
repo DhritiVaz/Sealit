@@ -49,8 +49,8 @@ export function extractGitHubUsername(url: string): string | null {
 }
 
 export async function fetchGitHubUser(username: string): Promise<GitHubUser | null> {
-  const res = await fetch(`https://api.github.com/users/${username}`, {
-    headers: ghHeaders(),
+  const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
+    headers: ghHeaders(), cache: "no-store",
   });
   if (!res.ok) return null;
   return (await res.json()) as GitHubUser;
@@ -58,8 +58,8 @@ export async function fetchGitHubUser(username: string): Promise<GitHubUser | nu
 
 export async function fetchGitHubRepos(username: string): Promise<GitHubRepo[]> {
   const res = await fetch(
-    `https://api.github.com/users/${username}/repos?per_page=100&sort=updated&type=public`,
-    { headers: ghHeaders() }
+    `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated&type=public`,
+    { headers: ghHeaders(), cache: "no-store" }
   );
   if (!res.ok) return [];
   const repos = (await res.json()) as GitHubRepo[];
@@ -67,9 +67,10 @@ export async function fetchGitHubRepos(username: string): Promise<GitHubRepo[]> 
 }
 
 export async function fetchReadme(owner: string, repo: string): Promise<string> {
-  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`, {
-    headers: ghHeaders(),
-  });
+  const res = await fetch(
+    `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/readme`,
+    { headers: ghHeaders(), cache: "no-store" }
+  );
   if (!res.ok) return "";
   try {
     const data = (await res.json()) as { content: string };
