@@ -17,7 +17,7 @@ const LOGIN_FEATURES = [
   },
   {
     title: "Live scrape pipeline",
-    desc: "Fresh gaps from Reddit & HN every 30 minutes.",
+    desc: "Fresh gaps from Reddit & HN every day.",
   },
 ];
 
@@ -100,7 +100,7 @@ function SampleProblemCard() {
 function StatPills() {
   return (
     <div className="flex flex-wrap gap-2">
-      {["30 min scrape", "24h feed window", "6+ domains"].map((label) => (
+      {["Daily scrape", "24h feed window", "6+ domains"].map((label) => (
         <span
           key={label}
           className="rounded-full border border-[#EBEBEB] bg-white px-3 py-1 text-[11px] font-medium text-[#666662]"

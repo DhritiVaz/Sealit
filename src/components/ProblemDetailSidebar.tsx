@@ -120,7 +120,7 @@ export function ProblemDetailSidebar({
           }
         />
         <MetaRow icon={icons.clock} label="First seen" value={formatDate(problem.created_at)} />
-        <MetaRow icon={icons.refresh} label="Refreshed" value="30 min ago" />
+        <MetaRow icon={icons.refresh} label="Refreshed" value="Daily" />
         <MetaRow
           icon={icons.tag}
           label="Category"

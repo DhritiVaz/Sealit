@@ -99,7 +99,7 @@ Without it, the middleware redirects every app route to `/login`.
 
 ## Scraping Pipeline
 
-Runs automatically every 30 minutes via Vercel Cron (`vercel.json`), or on demand from the
+Runs automatically once a day (06:00 UTC) via Vercel Cron (`vercel.json`), or on demand from the
 "⚡ Run scraper" button in the feed:
 
 1. Scrape r/SomebodyMakeThis, r/startups, r/entrepreneur, r/nocode, r/SideProject, r/webdev, and
@@ -112,9 +112,9 @@ Runs automatically every 30 minutes via Vercel Cron (`vercel.json`), or on deman
 If the Gemini spending cap is hit mid-run, the pipeline stops cleanly and surfaces a clear error
 instead of silently dropping posts — check the response from `/api/scrape` or the cron logs.
 
-> **Vercel Cron on Pro**: the Pro plan allows cron jobs to run as often as once per minute (Hobby
-> is limited to once/day). `vercel.json` is set to `*/30 * * * *`; adjust the schedule there if you
-> want a tighter or looser cadence.
+> **Vercel plans**: `vercel.json` is set to `0 6 * * *` (daily), which works on the Hobby plan. Hobby
+> rejects any cron that runs more than once a day. On Pro you can use something tighter, e.g.
+> `*/30 * * * *`. The "⚡ Scrape" button in the feed always works on demand.
 
 ## API Routes
 
@@ -124,7 +124,7 @@ instead of silently dropping posts — check the response from `/api/scrape` or 
 | `/api/problems/[id]` | GET | Single problem |
 | `/api/suggest` | POST | Gemini build ideas for the user's stack |
 | `/api/scrape` | POST | Manual scrape trigger |
-| `/api/cron/scrape` | GET | Scheduled scrape (Vercel Cron, every 30 min) |
+| `/api/cron/scrape` | GET | Scheduled scrape (Vercel Cron, daily) |
 | `/api/stats` | GET | Live builder counter stats |
 | `/api/profile/analyze-links` | POST | Extract stack/domains/profile from onboarding links |
 | `/api/user/profile` | GET/PUT | User onboarding profile |
