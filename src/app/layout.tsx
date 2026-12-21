@@ -3,6 +3,7 @@ import Script from "next/script";
 import { BoCompanion } from "@/components/BoCompanion";
 import { BoProvider } from "@/components/BoContext";
 import { LandingAuthTransitionProvider } from "@/components/LandingAuthTransition";
+import { SessionGuard } from "@/components/SessionGuard";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { themeInitScript } from "@/lib/theme-init";
 import "./globals.css";
@@ -25,6 +26,7 @@ export default function RootLayout({
           {themeInitScript}
         </Script>
         <ThemeProvider>
+          <SessionGuard />
           <BoProvider>
             <LandingAuthTransitionProvider>
               {children}
