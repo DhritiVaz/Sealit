@@ -8,7 +8,6 @@ import {
   fetchProblemById,
 } from "./supabase";
 import type { Problem, RawPost } from "./types";
-import { enrichProblem } from "./opportunity-score";
 
 // How many posts to send to Gemini at the same time.
 // Keep this at 10 — fine for Google AI Studio paid tier and won't hammer free tier.
@@ -139,12 +138,10 @@ export async function runScrapePipeline(): Promise<{
 
 export async function getAllProblems(): Promise<Problem[]> {
   if (!isSupabaseConfigured()) return [];
-  const problems = await fetchProblems();
-  return problems.map(enrichProblem);
+  return fetchProblems();
 }
 
 export async function getProblem(id: string): Promise<Problem | null> {
   if (!isSupabaseConfigured()) return null;
-  const problem = await fetchProblemById(id);
-  return problem ? enrichProblem(problem) : null;
+  return fetchProblemById(id);
 }

@@ -46,7 +46,7 @@ know what to build next.
 - **GitHub project analytics** — synced repos get an AI completeness score, competitor comparison, and gap analysis at `/project/[owner]/[repo]`
 - **Saved problems & building tracker** — bookmark problems, track them through idea → MVP → shipped
 - **Live scraper** — manual "Run scraper" trigger plus a scheduled cron job, with a toast when new problems land
-- **Opportunity scoring** — combined market-pain × feasibility × competition-gap score per problem
+- **Solution-gap score** — every problem carries a 0–100 score showing how underserved it is, so you can spot the biggest gaps first
 - **Auth** — email/password and Google/GitHub OAuth via Supabase, with onboarding-completion gating
 
 ## Tech Stack
@@ -67,7 +67,7 @@ know what to build next.
 cd sealit-app
 npm install
 cp .env.example .env.local
-# Add GEMINI_API_KEY — the app runs on seed data even without Supabase configured
+# Fill in GEMINI_API_KEY and the Supabase keys (see below), then run supabase/schema.sql once
 npm run dev
 ```
 
@@ -79,13 +79,14 @@ Open [http://localhost:3000](http://localhost:3000).
 |---|---|---|
 | `GEMINI_API_KEY` | Recommended | Powers AI structuring, build suggestions, and project analysis |
 | `GEMINI_MODEL` | Optional | Overrides the default model (`gemini-2.5-flash-lite`) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Optional | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Optional | Supabase anon key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Optional | Required for the scraper to save problems (Supabase → Settings → API → `service_role`) |
-| `CRON_SECRET` | Production | Protects `/api/cron/scrape` from unauthenticated calls |
+| `NEXT_PUBLIC_SUPABASE_URL` | Required | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Required | Supabase anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Required | Used for the scraper's writes and for all signed-in-user writes (save/build/profile/GitHub sync). RLS rejects those writes on the anon key alone, since server code doesn't attach a per-request user JWT — Supabase → Settings → API → `service_role` |
+| `CRON_SECRET` | Required in production | Protects `/api/cron/scrape`; the route now fails closed (401) outside development if this isn't set |
+| `GITHUB_TOKEN` | Optional | Raises the GitHub API rate limit from 60/hr to 5000/hr for project-analytics/onboarding GitHub calls |
 
-Without Supabase configured, the app falls back to seed data with an in-memory store for scraped
-problems — handy for trying the UI without setting up a database.
+Supabase is required: sign-in, the feed, saved problems and the building tracker all depend on it.
+Without it, the middleware redirects every app route to `/login`.
 
 ## Supabase Setup
 
