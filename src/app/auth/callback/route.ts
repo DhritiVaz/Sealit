@@ -39,9 +39,15 @@ export async function GET(request: Request) {
 
   // If this was a login attempt (not signup), check if a new account was just created.
   // Supabase creates accounts automatically on OAuth — we block that on the login flow.
+  // Compare created_at to last_sign_in_at (both stamped by Supabase in this same request)
+  // rather than to Date.now(), since a slow exchangeCodeForSession round trip would
+  // otherwise make an old account look "new" and a new account look "old".
   if (!isSignupIntent && data.user) {
     const createdAt = new Date(data.user.created_at).getTime();
-    const isNewAccount = Date.now() - createdAt < 60_000;
+    const lastSignInAt = data.user.last_sign_in_at
+      ? new Date(data.user.last_sign_in_at).getTime()
+      : createdAt;
+    const isNewAccount = Math.abs(lastSignInAt - createdAt) < 5_000;
 
     if (isNewAccount) {
       // Sign them out — they have no existing account

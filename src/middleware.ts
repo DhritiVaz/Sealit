@@ -27,7 +27,17 @@ export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  if (!url || !key) return supabaseResponse;
+  if (!url || !key) {
+    // Fail closed: without Supabase configured we can't verify a session,
+    // so treat every visitor as unauthenticated for gating purposes.
+    const pathname = request.nextUrl.pathname;
+    const isProtected = PROTECTED.some((p) => pathname.startsWith(p));
+    const isOnboarding = pathname.startsWith(ONBOARDING_PATH);
+    if (isProtected || isOnboarding) {
+      return NextResponse.redirect(new URL("/login", request.url));
+    }
+    return supabaseResponse;
+  }
 
   const supabase = createServerClient(url, key, {
     cookies: {

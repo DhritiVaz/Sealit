@@ -7,13 +7,13 @@ import { fetchReadme } from "@/lib/github";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-type Params = { params: Promise<{ owner: string; repo: string }> };
+type Params = { params: { owner: string; repo: string } };
 
 export async function GET(req: NextRequest, { params }: Params) {
   const user = await getUserFromRequest(req);
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const { owner, repo } = await params;
+  const { owner, repo } = params;
   const projects = await getUserProjects(user.id);
   const project = projects.find(
     (p) => p.github_username === owner && p.repo_name === repo
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest, { params }: Params) {
   const user = await getUserFromRequest(req);
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const { owner, repo } = await params;
+  const { owner, repo } = params;
   const projects = await getUserProjects(user.id);
   const project = projects.find(
     (p) => p.github_username === owner && p.repo_name === repo

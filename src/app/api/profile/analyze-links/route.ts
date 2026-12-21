@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
 import {
   extractGitHubUsername,
   fetchGitHubUser,
@@ -7,15 +9,56 @@ import {
   inferProfileFromRepos,
 } from "@/lib/github";
 import { extractProfileFromLinks } from "@/lib/project-analysis";
+import { getUserFromRequest } from "@/lib/api-auth";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
+// Blocks SSRF against loopback/private/link-local/metadata addresses.
+function isPrivateAddress(address: string): boolean {
+  const kind = isIP(address);
+  if (kind === 4) {
+    const [a, b] = address.split(".").map(Number);
+    return (
+      a === 127 ||
+      a === 10 ||
+      a === 0 ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168)
+    );
+  }
+  if (kind === 6) {
+    const lower = address.toLowerCase();
+    return lower === "::1" || lower.startsWith("fe80:") || lower.startsWith("fc") || lower.startsWith("fd");
+  }
+  return true; // unresolvable / not an IP — treat as unsafe
+}
+
+async function isSafeUrl(url: string): Promise<boolean> {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+
+  try {
+    const { address } = await lookup(parsed.hostname);
+    return !isPrivateAddress(address);
+  } catch {
+    return false;
+  }
+}
+
 async function fetchPageText(url: string): Promise<string> {
   try {
+    if (!(await isSafeUrl(url))) return "";
     const res = await fetch(url, {
       headers: { "User-Agent": "SealIt/1.0" },
       signal: AbortSignal.timeout(8000),
+      redirect: "manual",
     });
     if (!res.ok) return "";
     const html = await res.text();
@@ -32,6 +75,9 @@ async function fetchPageText(url: string): Promise<string> {
 }
 
 export async function POST(req: NextRequest) {
+  const user = await getUserFromRequest(req);
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   const { links } = (await req.json()) as { links: string[] };
   if (!links || links.length === 0) {
     return NextResponse.json({ error: "links required" }, { status: 400 });

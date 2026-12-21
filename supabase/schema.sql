@@ -105,6 +105,7 @@ CREATE OR REPLACE FUNCTION get_random_problems(limit_count INTEGER DEFAULT 200)
 RETURNS SETOF problems
 LANGUAGE sql STABLE
 SECURITY DEFINER
+SET search_path = public
 AS $$
   SELECT * FROM problems ORDER BY RANDOM() LIMIT limit_count;
 $$;

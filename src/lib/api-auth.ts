@@ -13,14 +13,20 @@ export async function getUserFromRequest(req: Request): Promise<User | null> {
 
   const client = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
+    // Never serve a cached auth lookup (Next.js caches server fetch GETs by default).
+    global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }) },
   });
 
-  const { data, error } = await client.auth.getUser(token);
-  if (error || !data.user) return null;
-  return data.user;
-}
-
-export function requireUser(user: User | null): User {
-  if (!user) throw new Error("Unauthorized");
-  return user;
+  // Retry once: a transient network blip talking to Supabase Auth would
+  // otherwise surface to the user as a spurious 401.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const { data, error } = await client.auth.getUser(token);
+      if (data.user) return data.user;
+      if (error && error.status && error.status < 500) return null;
+    } catch {
+      // network error — fall through and retry
+    }
+  }
+  return null;
 }
