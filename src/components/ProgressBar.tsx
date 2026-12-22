@@ -7,7 +7,7 @@ export function ProgressBar({
 }) {
   return (
     <div
-      className="overflow-hidden rounded-full bg-[#EEEEED]"
+      className="overflow-hidden rounded-full bg-surface-muted"
       style={{ height }}
     >
       <div

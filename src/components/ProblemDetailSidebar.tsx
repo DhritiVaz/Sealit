@@ -13,7 +13,7 @@ function SidebarCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-[#EBEBEB] bg-white p-5">
+    <div className="rounded-xl border border-border bg-surface p-5">
       <h3 className="mb-4 text-[13px] font-semibold text-foreground">{title}</h3>
       {children}
     </div>
@@ -31,8 +31,8 @@ function MetaRow({
 }) {
   return (
     <div className="flex items-center justify-between py-2.5">
-      <div className="flex items-center gap-2.5 text-[13px] text-[#888884]">
-        <span className="text-[#BBBBBA]">{icon}</span>
+      <div className="flex items-center gap-2.5 text-[13px] text-faint">
+        <span className="text-faint">{icon}</span>
         {label}
       </div>
       <div className="text-[13px] font-medium text-foreground">{value}</div>
@@ -114,7 +114,7 @@ export function ProblemDetailSidebar({
           icon={icons.source}
           label="Source"
           value={
-            <span className="rounded bg-[#FFF0EB] px-2 py-0.5 text-[11px] font-bold uppercase text-[#FF4500]">
+            <span className="rounded bg-[#FFF0EB] dark:bg-[#2B1A14] px-2 py-0.5 text-[11px] font-bold uppercase text-[#FF4500]">
               {sourceLabel}
             </span>
           }
@@ -134,7 +134,7 @@ export function ProblemDetailSidebar({
           icon={icons.gauge}
           label="Difficulty"
           value={
-            <span className="rounded bg-[#FFF8ED] px-2 py-0.5 text-[11px] font-bold uppercase text-[#7A5010]">
+            <span className="rounded bg-[#FFF8ED] dark:bg-[#2B2216] px-2 py-0.5 text-[11px] font-bold uppercase text-[#7A5010] dark:text-[#E9BE72]">
               {problem.difficulty}
             </span>
           }
@@ -144,10 +144,10 @@ export function ProblemDetailSidebar({
       </SidebarCard>
 
       <SidebarCard title="Why this matters">
-        <p className="mb-4 text-[13px] leading-relaxed text-[#666662]">
+        <p className="mb-4 text-[13px] leading-relaxed text-muted">
           {problem.description}
         </p>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0EB] px-3 py-1 text-[11px] font-semibold text-[#FF4500]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0EB] dark:bg-[#2B1A14] px-3 py-1 text-[11px] font-semibold text-[#FF4500]">
           🔥 High real-world impact
         </span>
       </SidebarCard>
@@ -159,11 +159,11 @@ export function ProblemDetailSidebar({
               <Link
                 key={r.id}
                 href={`/problem/${r.id}`}
-                className="group flex items-start justify-between gap-3 rounded-lg p-2 transition-colors hover:bg-[#F7F7F5]"
+                className="group flex items-start justify-between gap-3 rounded-lg p-2 transition-colors hover:bg-background"
               >
                 <div className="flex items-start gap-2.5 min-w-0">
                   <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                  <span className="line-clamp-2 text-[13px] leading-snug text-[#555550] group-hover:text-foreground">
+                  <span className="line-clamp-2 text-[13px] leading-snug text-secondary group-hover:text-foreground">
                     {r.headline}
                   </span>
                 </div>
@@ -181,7 +181,7 @@ export function ProblemDetailSidebar({
           <button
             onClick={copyLink}
             title="Copy link"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EBEBEB] bg-[#FAFAF8] text-sm transition-colors hover:border-[#CCCCCA] hover:bg-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-subtle text-sm transition-colors hover:border-border-strong hover:bg-surface"
           >
             {copied ? "✓" : "🔗"}
           </button>
@@ -190,7 +190,7 @@ export function ProblemDetailSidebar({
             target="_blank"
             rel="noreferrer"
             title="Twitter"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EBEBEB] bg-[#FAFAF8] text-sm font-bold transition-colors hover:border-[#CCCCCA] hover:bg-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-subtle text-sm font-bold transition-colors hover:border-border-strong hover:bg-surface"
           >
             𝕏
           </a>
@@ -199,7 +199,7 @@ export function ProblemDetailSidebar({
             target="_blank"
             rel="noreferrer"
             title="LinkedIn"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EBEBEB] bg-[#FAFAF8] text-xs font-bold transition-colors hover:border-[#CCCCCA] hover:bg-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-subtle text-xs font-bold transition-colors hover:border-border-strong hover:bg-surface"
           >
             in
           </a>

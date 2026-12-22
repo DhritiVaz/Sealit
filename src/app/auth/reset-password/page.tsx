@@ -137,7 +137,7 @@ export default function ResetPasswordPage() {
 
           <form onSubmit={handleSubmit}>
             <div className="mb-4">
-              <label className="mb-2.5 block text-[10px] font-semibold uppercase tracking-widest text-[#AAAAAA]">
+              <label className="mb-2.5 block text-[10px] font-semibold uppercase tracking-widest text-faint">
                 New password
               </label>
               <PasswordInput
@@ -150,7 +150,7 @@ export default function ResetPasswordPage() {
             </div>
 
             <div className="mb-7">
-              <label className="mb-2.5 block text-[10px] font-semibold uppercase tracking-widest text-[#AAAAAA]">
+              <label className="mb-2.5 block text-[10px] font-semibold uppercase tracking-widest text-faint">
                 Confirm password
               </label>
               <PasswordInput

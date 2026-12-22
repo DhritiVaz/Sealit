@@ -14,6 +14,9 @@
   --surface: #FFFFFF;
   --surface-muted: #F0F0EE;
   --surface-subtle: #FAFAF8;
+  --faint: #A4A4A0;
+  --secondary: #555550;
+  --border-strong: #CCCCCA;
 }
 
 .dark {
@@ -26,6 +29,9 @@
   --surface: #1A1A19;
   --surface-muted: #222221;
   --surface-subtle: #181817;
+  --faint: #7C7C77;
+  --secondary: #C9C9C5;
+  --border-strong: #454543;
 }
 
 * {

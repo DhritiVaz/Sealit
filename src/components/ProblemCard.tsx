@@ -45,7 +45,7 @@ function SaveButton({ saved, onClick }: { saved?: boolean; onClick?: (e: React.M
       className={`absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full shadow-md transition-all ${
         saved
           ? "bg-primary"
-          : "bg-white hover:bg-gray-50"
+          : "bg-surface hover:bg-gray-50"
       }`}
     >
       <svg
@@ -53,7 +53,7 @@ function SaveButton({ saved, onClick }: { saved?: boolean; onClick?: (e: React.M
         height="15"
         viewBox="0 0 24 24"
         fill={saved ? "white" : "none"}
-        stroke={saved ? "white" : "#555550"}
+        stroke={saved ? "white" : "currentColor"}
         strokeWidth="2.2"
       >
         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
@@ -113,7 +113,7 @@ export function ProblemCard({
                 className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-semibold transition-all ${
                   saved
                     ? "border-primary bg-primary text-white"
-                    : "border-border bg-white text-foreground hover:border-primary/40"
+                    : "border-border bg-surface text-foreground hover:border-primary/40"
                 }`}
               >
                 <svg width="12" height="12" viewBox="0 0 24 24"

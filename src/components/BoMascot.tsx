@@ -273,7 +273,7 @@ export function BoMascot({
       {/* Ground shadow — breathes with float */}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute rounded-[50%] bg-[#1B3A6B]"
+        className="pointer-events-none absolute rounded-[50%] bg-primary"
         style={{
           width: shadowWidth,
           height: shadowHeight,

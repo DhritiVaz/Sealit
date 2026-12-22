@@ -43,7 +43,7 @@ function LandingHeroBo() {
         }}
         aria-hidden
       />
-      <div data-bo-hero className="translate-x-10 -translate-y-8">
+      <div data-bo-hero className="-translate-y-4 lg:translate-x-10 lg:-translate-y-8">
         <BoMascot size={size} intensity="normal" interactive priority />
       </div>
     </div>
@@ -68,7 +68,7 @@ function PreviewCard({ problem }: { problem: Problem }) {
       </p>
       <div className="mt-auto flex items-center justify-between gap-3">
         <DifficultyBadge difficulty={problem.difficulty} />
-        <span className="text-[11px] text-[#BBBBBA]">{problem.time_estimate}</span>
+        <span className="text-[11px] text-faint">{problem.time_estimate}</span>
       </div>
     </div>
   );
@@ -171,7 +171,7 @@ export default function LandingPage() {
   return (
     <motion.div
       id="landing-page-root"
-      className={`min-h-screen bg-background ${
+      className={`min-h-screen overflow-x-clip bg-background ${
         isSliding ? "fixed inset-0 z-[501] w-screen overflow-y-auto" : ""
       }`}
       style={isSliding ? { x: slideX } : undefined}
@@ -196,21 +196,21 @@ export default function LandingPage() {
       />
 
       {/* Hero */}
-      <section className="flex min-h-[calc(100vh-58px)] items-center">
-        <div className="mx-auto w-full max-w-[1200px] px-14">
-          <div className="flex items-center gap-16">
+      <section className="flex items-center py-10 lg:min-h-[calc(100vh-58px)] lg:py-0">
+        <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-14">
+          <div className="flex flex-col items-center gap-8 lg:flex-row lg:gap-16">
             <div className="min-w-0 flex-1">
               <div className="mb-7 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
                 Real Problems · Real Builders · Fresh Daily
               </div>
-              <h1 className="mb-8 text-[76px] font-extrabold leading-[0.93] tracking-tight text-foreground">
+              <h1 className="mb-8 text-[44px] sm:text-[60px] lg:text-[76px] font-extrabold leading-[0.93] tracking-tight text-foreground">
                 Build things
                 <br />
                 that need
                 <br />
                 to exist.
               </h1>
-              <p className="mb-11 max-w-[420px] text-lg leading-relaxed text-[#666662]">
+              <p className="mb-8 max-w-[420px] text-base sm:text-lg lg:mb-11 leading-relaxed text-muted">
                 A personalized feed of real unsolved problems — scraped from Reddit
                 and HN, structured by Gemini, matched to your stack.
               </p>
@@ -224,7 +224,7 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="relative h-[580px] w-[540px] shrink-0 overflow-visible">
+            <div className="relative h-[300px] w-full max-w-[340px] shrink-0 overflow-visible sm:h-[380px] lg:h-[580px] lg:w-[540px] lg:max-w-none">
               <LandingHeroBo />
             </div>
           </div>
@@ -232,12 +232,12 @@ export default function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section className="flex min-h-[calc(100vh-58px)] items-center bg-surface">
-        <div className="mx-auto w-full max-w-[1200px] px-14 py-12">
-          <div className="mb-10 text-[11px] font-semibold uppercase tracking-widest text-[#AAAAAA]">
+      <section className="flex lg:min-h-[calc(100vh-58px)] items-center bg-surface">
+        <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-14 py-12">
+          <div className="mb-10 text-[11px] font-semibold uppercase tracking-widest text-faint">
             How Sealit works
           </div>
-          <div className="grid grid-cols-3 gap-12 lg:gap-16">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3 lg:gap-16">
             {[
               {
                 n: "01",
@@ -267,7 +267,7 @@ export default function LandingPage() {
 
       {/* Stats */}
       <section className="bg-primary py-14">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-8 px-14 md:grid-cols-4">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-8 px-5 sm:px-8 lg:px-14 md:grid-cols-4">
           {STATS.map((s) => (
             <div key={s.label} className="text-center">
               <div className="mb-1 text-[36px] font-extrabold tracking-tight text-white">{s.value}</div>
@@ -278,12 +278,12 @@ export default function LandingPage() {
       </section>
 
       {/* Features */}
-      <section className="py-24">
-        <div className="mx-auto max-w-[1200px] px-14">
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-14">
           <div className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-primary">
             Product
           </div>
-          <h2 className="mb-4 max-w-[520px] text-[44px] font-extrabold leading-tight tracking-tight text-foreground">
+          <h2 className="mb-4 max-w-[520px] text-[30px] sm:text-[44px] font-extrabold leading-tight tracking-tight text-foreground">
             Everything you need to go from scroll to shipped.
           </h2>
           <p className="mb-14 max-w-[560px] text-[16px] leading-relaxed text-muted">
@@ -309,14 +309,14 @@ export default function LandingPage() {
       </section>
 
       {/* Problem previews */}
-      <section className="bg-surface py-24">
-        <div className="mx-auto max-w-[1200px] px-14">
+      <section className="bg-surface py-16 md:py-24">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-14">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-6">
             <div>
-              <div className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-[#AAAAAA]">
+              <div className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-faint">
                 Live from the feed
               </div>
-              <h2 className="text-[40px] font-extrabold leading-tight tracking-tight text-foreground">
+              <h2 className="text-[28px] sm:text-[40px] font-extrabold leading-tight tracking-tight text-foreground">
                 Problems people are asking for right now.
               </h2>
             </div>
@@ -345,14 +345,14 @@ export default function LandingPage() {
       </section>
 
       {/* Pipeline detail */}
-      <section className="py-24">
-        <div className="mx-auto max-w-[1200px] px-14">
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
             <div>
               <div className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-primary">
                 Under the hood
               </div>
-              <h2 className="mb-6 text-[40px] font-extrabold leading-tight tracking-tight text-foreground">
+              <h2 className="mb-6 text-[28px] sm:text-[40px] font-extrabold leading-tight tracking-tight text-foreground">
                 From raw post to build-ready card in one pipeline.
               </h2>
               <div className="space-y-5">
@@ -421,12 +421,12 @@ export default function LandingPage() {
       </section>
 
       {/* Personas */}
-      <section className="bg-surface py-24">
-        <div className="mx-auto max-w-[1200px] px-14">
-          <div className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-[#AAAAAA]">
+      <section className="bg-surface py-16 md:py-24">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-14">
+          <div className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-faint">
             Built for
           </div>
-          <h2 className="mb-14 text-[40px] font-extrabold leading-tight tracking-tight text-foreground">
+          <h2 className="mb-14 text-[28px] sm:text-[40px] font-extrabold leading-tight tracking-tight text-foreground">
             Who opens Sealit every morning.
           </h2>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -441,12 +441,12 @@ export default function LandingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-24">
-        <div className="mx-auto max-w-[720px] px-14">
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-[720px] px-5 sm:px-8 lg:px-14">
           <div className="mb-4 text-center text-[11px] font-semibold uppercase tracking-widest text-primary">
             FAQ
           </div>
-          <h2 className="mb-12 text-center text-[40px] font-extrabold leading-tight tracking-tight text-foreground">
+          <h2 className="mb-12 text-center text-[28px] sm:text-[40px] font-extrabold leading-tight tracking-tight text-foreground">
             Common questions
           </h2>
           <div className="space-y-3">
@@ -458,7 +458,7 @@ export default function LandingPage() {
                 <summary className="cursor-pointer list-none py-4 text-[15px] font-semibold text-foreground marker:content-none [&::-webkit-details-marker]:hidden">
                   <span className="flex items-center justify-between gap-4">
                     {item.q}
-                    <span className="shrink-0 text-[#BBBBBA] transition-transform group-open:rotate-45">+</span>
+                    <span className="shrink-0 text-faint transition-transform group-open:rotate-45">+</span>
                   </span>
                 </summary>
                 <p className="m-0 pb-1 text-[14px] leading-relaxed text-muted">{item.a}</p>
@@ -469,17 +469,17 @@ export default function LandingPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-surface py-[100px] text-center">
-        <div className="mx-auto max-w-[1200px] px-14">
-          <h2 className="mb-5 text-[60px] font-extrabold leading-none tracking-tight text-foreground">
+      <section className="bg-surface py-16 md:py-[100px] text-center">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-14">
+          <h2 className="mb-5 text-[36px] sm:text-[60px] font-extrabold leading-none tracking-tight text-foreground">
             Start building what
             <br />
             needs to exist.
           </h2>
-          <p className="mb-4 text-lg text-[#999995]">
+          <p className="mb-4 text-lg text-faint">
             Join builders who open Sealit instead of Hacker News every morning.
           </p>
-          <p className="mb-12 text-[14px] text-[#BBBBBA]">
+          <p className="mb-12 text-[14px] text-faint">
             Free to start · Google & GitHub sign-in · 60-second onboarding
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -491,7 +491,7 @@ export default function LandingPage() {
             </TransitionLink>
             <TransitionLink
               href="/login"
-              className="inline-block rounded-[10px] border border-[#E0E0DC] bg-surface px-9 py-4 text-[17px] font-semibold text-foreground transition-colors hover:border-[#C0C0BC]"
+              className="inline-block rounded-[10px] border border-border bg-surface px-9 py-4 text-[17px] font-semibold text-foreground transition-colors hover:border-border-strong"
             >
               Log in
             </TransitionLink>
@@ -500,26 +500,26 @@ export default function LandingPage() {
       </section>
 
       <footer className="py-10">
-        <div className="mx-auto max-w-[1200px] px-14">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-14">
           <div className="mb-8 flex flex-wrap items-start justify-between gap-8">
             <div>
               <span className="logo text-[15px] font-bold tracking-tight">Sealit</span>
-              <p className="mt-2 max-w-[280px] text-[13px] leading-relaxed text-[#BBBBBA]">
+              <p className="mt-2 max-w-[280px] text-[13px] leading-relaxed text-faint">
                 Problems worth building. Scraped daily, matched to your stack.
               </p>
             </div>
-            <div className="flex gap-16">
+            <div className="flex gap-10 sm:gap-16">
               <div>
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#AAAAAA]">Product</p>
-                <div className="flex flex-col gap-2 text-[13px] text-[#666662]">
+                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-faint">Product</p>
+                <div className="flex flex-col gap-2 text-[13px] text-muted">
                   <TransitionLink href="/login" className="transition-colors hover:text-foreground">Feed</TransitionLink>
                   <TransitionLink href="/login" className="transition-colors hover:text-foreground">Building tracker</TransitionLink>
                   <TransitionLink href="/login" className="transition-colors hover:text-foreground">Saved problems</TransitionLink>
                 </div>
               </div>
               <div>
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#AAAAAA]">Account</p>
-                <div className="flex flex-col gap-2 text-[13px] text-[#666662]">
+                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-faint">Account</p>
+                <div className="flex flex-col gap-2 text-[13px] text-muted">
                   <TransitionLink href="/signup" className="transition-colors hover:text-foreground">Sign up</TransitionLink>
                   <TransitionLink href="/login" className="transition-colors hover:text-foreground">Log in</TransitionLink>
                 </div>
@@ -527,8 +527,8 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 pt-6">
-            <span className="text-xs text-[#CCCCCA]">© 2026 Sealit</span>
-            <span className="text-xs text-[#CCCCCA]">Reddit · Hacker News · Gemini · Supabase</span>
+            <span className="text-xs text-faint">© 2026 Sealit</span>
+            <span className="text-xs text-faint">Reddit · Hacker News · Gemini · Supabase</span>
           </div>
         </div>
       </footer>

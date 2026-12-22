@@ -33,7 +33,7 @@ export default function BuildingListPage() {
           <h1 className="mb-1 text-[28px] font-bold tracking-tight text-foreground">
             Building
           </h1>
-          <p className="text-[13px] text-[#AAAAAA]">
+          <p className="text-[13px] text-faint">
             Problems you&apos;re actively solving
           </p>
         </div>
@@ -42,13 +42,13 @@ export default function BuildingListPage() {
           <div className="py-20 text-center text-muted">Loading…</div>
         ) : items.length === 0 ? (
           <div className="py-20 text-center">
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-[14px] border border-[#EBEBEB]">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CCCCCA" strokeWidth="1.5">
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-[14px] border border-border">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="stroke-faint" strokeWidth="1.5">
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
               </svg>
             </div>
             <p className="mb-2 text-lg font-semibold text-foreground">Nothing in progress yet</p>
-            <p className="mx-auto mb-6 max-w-[300px] text-sm text-[#AAAAAA]">
+            <p className="mx-auto mb-6 max-w-[300px] text-sm text-faint">
               Hit &ldquo;I&apos;m building this&rdquo; on any problem in your feed to start tracking momentum.
             </p>
             <Link
@@ -70,7 +70,7 @@ export default function BuildingListPage() {
                 <Link
                   key={problem.id}
                   href={`/building/${problem.id}`}
-                  className="block rounded-xl border border-border bg-white p-5 transition-colors hover:border-primary/30"
+                  className="block rounded-xl border border-border bg-surface p-5 transition-colors hover:border-primary/30"
                 >
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-[10px] font-semibold uppercase tracking-widest text-primary">

@@ -12,7 +12,7 @@ export function NewProblemToast({
 }) {
   return (
     <div className="animate-slide-down fixed left-0 right-0 top-0 z-[200] px-4 pt-4">
-      <div className="mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-primary/20 bg-white px-4 py-3 shadow-lg">
+      <div className="mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-primary/20 bg-surface px-4 py-3 shadow-lg">
         <div className="flex h-2 w-2 shrink-0 rounded-full bg-green-500 animate-pulse-dot" />
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-semibold uppercase tracking-widest text-primary">
@@ -31,7 +31,7 @@ export function NewProblemToast({
         </Link>
         <button
           onClick={onDismiss}
-          className="shrink-0 text-[#BBBBBA] hover:text-foreground"
+          className="shrink-0 text-faint hover:text-foreground"
         >
           ✕
         </button>

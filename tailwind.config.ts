@@ -21,6 +21,9 @@ const config: Config = {
         surface: "var(--surface)",
         "surface-muted": "var(--surface-muted)",
         "surface-subtle": "var(--surface-subtle)",
+        faint: "var(--faint)",
+        secondary: "var(--secondary)",
+        "border-strong": "var(--border-strong)",
       },
       fontFamily: {
         sans: ["Inter", "sans-serif"],

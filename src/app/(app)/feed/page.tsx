@@ -239,14 +239,14 @@ function FeedContent() {
 
       {actionError && (
         <div className="animate-slide-down fixed left-0 right-0 top-0 z-[200] px-4 pt-4">
-          <div className="mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-red-200 bg-white px-4 py-3 shadow-lg">
+          <div className="mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-red-200 bg-surface px-4 py-3 shadow-lg">
             <div className="flex h-2 w-2 shrink-0 rounded-full bg-red-500" />
             <p className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
               {actionError}
             </p>
             <button
               onClick={() => setActionError(null)}
-              className="shrink-0 text-[#BBBBBA] hover:text-foreground"
+              className="shrink-0 text-faint hover:text-foreground"
             >
               ✕
             </button>

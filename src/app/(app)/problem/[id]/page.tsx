@@ -27,7 +27,7 @@ function EngagementRow({ problem }: { problem: Problem }) {
 
   return (
     <div className="mb-10 flex flex-wrap items-center gap-2">
-      <span className="rounded-full border border-border bg-white px-4 py-1.5 text-[13px] font-semibold text-foreground">
+      <span className="rounded-full border border-border bg-surface px-4 py-1.5 text-[13px] font-semibold text-foreground">
         {fmt(problem.builders_count)} builders engaged
       </span>
       <span className="rounded-full border border-primary/20 bg-primary/8 px-4 py-1.5 text-[13px] font-semibold text-primary">
@@ -54,13 +54,13 @@ function BuildIdeaCard({
         : stackUsed.join(" + ");
 
   return (
-    <div className="flex items-start gap-4 rounded-xl bg-white p-4 shadow-sm">
+    <div className="flex items-start gap-4 rounded-xl bg-surface p-4 shadow-sm">
       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-[12px] font-bold text-white">
         {index + 1}
       </span>
       <div className="min-w-0 flex-1">
         <h4 className="mb-1.5 text-[15px] font-semibold text-foreground">{idea.title}</h4>
-        <p className="mb-2 text-[13px] leading-relaxed text-[#666662]">{idea.description}</p>
+        <p className="mb-2 text-[13px] leading-relaxed text-muted">{idea.description}</p>
         <p className="text-[11px] font-semibold text-primary">Stack: {stackLabel}</p>
       </div>
     </div>
@@ -192,14 +192,14 @@ export default function ProblemDetailPage() {
     <div className="mx-auto flex max-w-[1100px] gap-8 px-6 py-8 lg:px-10">
         {actionError && (
           <div className="animate-slide-down fixed left-0 right-0 top-0 z-[200] px-4 pt-4">
-            <div className="mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-red-200 bg-white px-4 py-3 shadow-lg">
+            <div className="mx-auto flex max-w-lg items-center gap-3 rounded-xl border border-red-200 bg-surface px-4 py-3 shadow-lg">
               <div className="flex h-2 w-2 shrink-0 rounded-full bg-red-500" />
               <p className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                 {actionError}
               </p>
               <button
                 onClick={() => setActionError(null)}
-                className="shrink-0 text-[#BBBBBA] hover:text-foreground"
+                className="shrink-0 text-faint hover:text-foreground"
               >
                 ✕
               </button>
@@ -210,7 +210,7 @@ export default function ProblemDetailPage() {
           <div className="mb-6 flex items-center justify-between">
             <Link
               href="/feed"
-              className="flex items-center gap-1.5 text-[13px] font-medium text-[#888884] transition-colors hover:text-foreground"
+              className="flex items-center gap-1.5 text-[13px] font-medium text-faint transition-colors hover:text-foreground"
             >
               ← Back to feed
             </Link>
@@ -219,7 +219,7 @@ export default function ProblemDetailPage() {
               className={`rounded-lg border px-4 py-2 text-[13px] font-semibold transition-all ${
                 saved
                   ? "border-primary bg-primary-light text-primary"
-                  : "border-[#EBEBEB] bg-white text-foreground hover:border-[#CCCCCA]"
+                  : "border-border bg-surface text-foreground hover:border-border-strong"
               }`}
             >
               {saved ? "Saved ✓" : "Save"}
@@ -236,7 +236,7 @@ export default function ProblemDetailPage() {
             )}
             <DifficultyBadge difficulty={problem.difficulty} />
             {problem.time_estimate && (
-              <span className="rounded bg-[#F0F0EE] px-2.5 py-1 text-[10px] font-semibold text-[#888884]">
+              <span className="rounded bg-surface-muted px-2.5 py-1 text-[10px] font-semibold text-faint">
                 {problem.time_estimate}
               </span>
             )}
@@ -261,28 +261,28 @@ export default function ProblemDetailPage() {
           <EngagementRow problem={problem} />
 
           <div className="mb-8">
-            <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#AAAAAA]">
+            <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-faint">
               The Problem
             </h2>
-            <p className="text-[15px] leading-[1.78] text-[#444440]">{problem.context}</p>
+            <p className="text-[15px] leading-[1.78] text-secondary">{problem.context}</p>
           </div>
 
           <div className="mb-8">
-            <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#AAAAAA]">
+            <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-faint">
               What&apos;s Been Tried
             </h2>
-            <div className="rounded-xl bg-[#F7F7F5] px-5 py-4">
-              <p className="text-[14px] leading-relaxed text-[#666662]">{problem.tried_before}</p>
+            <div className="rounded-xl bg-background px-5 py-4">
+              <p className="text-[14px] leading-relaxed text-muted">{problem.tried_before}</p>
             </div>
           </div>
 
           {problem.gap_analysis && problem.gap_analysis !== "mature solution exists" && (
             <div className="mb-8">
-              <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#AAAAAA]">
+              <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-faint">
                 The Gap
               </h2>
               <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
-                <p className="text-[14px] leading-relaxed text-[#555540]">{problem.gap_analysis}</p>
+                <p className="text-[14px] leading-relaxed text-secondary">{problem.gap_analysis}</p>
               </div>
             </div>
           )}
@@ -297,7 +297,7 @@ export default function ProblemDetailPage() {
                   {stackUsed.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-white/80 px-2.5 py-0.5 text-[10px] font-semibold text-primary"
+                      className="rounded-full bg-surface/80 px-2.5 py-0.5 text-[10px] font-semibold text-primary"
                     >
                       {tech}
                     </span>
@@ -318,12 +318,12 @@ export default function ProblemDetailPage() {
             {loadingIdeas ? (
               <div className="space-y-3">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="animate-pulse rounded-xl bg-white/60 p-4 h-[88px]" />
+                  <div key={i} className="animate-pulse rounded-xl bg-surface/60 p-4 h-[88px]" />
                 ))}
                 <p className="text-[13px] text-primary/60">Gemini is generating ideas…</p>
               </div>
             ) : ideasError ? (
-              <p className="rounded-xl bg-white/60 px-4 py-3 text-[13px] text-primary/80">
+              <p className="rounded-xl bg-surface/60 px-4 py-3 text-[13px] text-primary/80">
                 {ideasError}
               </p>
             ) : (
@@ -351,11 +351,11 @@ export default function ProblemDetailPage() {
 
           {showRaw && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-[#EBEBEB] bg-[#FAFAF8] p-5">
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#AAAAAA]">
+              <div className="rounded-xl border border-border bg-surface-subtle p-5">
+                <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-faint">
                   Raw Post
                 </p>
-                <pre className="whitespace-pre-wrap font-sans text-[13px] leading-relaxed text-[#555550]">
+                <pre className="whitespace-pre-wrap font-sans text-[13px] leading-relaxed text-secondary">
                   {problem.raw_post}
                 </pre>
                 <a
@@ -367,7 +367,7 @@ export default function ProblemDetailPage() {
                   View original →
                 </a>
               </div>
-              <div className="rounded-xl border border-primary/20 bg-white p-5">
+              <div className="rounded-xl border border-primary/20 bg-surface p-5">
                 <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-primary">
                   Gemini Structured Card
                 </p>
@@ -388,7 +388,7 @@ export default function ProblemDetailPage() {
               {problem.tags!.map((t) => (
                 <span
                   key={t}
-                  className="rounded-full border border-[#EBEBEB] bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#888884]"
+                  className="rounded-full border border-border bg-surface px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-faint"
                 >
                   {t}
                 </span>

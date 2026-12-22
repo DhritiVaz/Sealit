@@ -7,8 +7,11 @@ import { getSupabaseBrowser } from "@/lib/supabase-browser";
 const IDLE_LIMIT_MS = 30 * 60 * 1000;
 // Sign the user out if the site was closed (no tab open) for longer than this.
 const ABSENCE_LIMIT_MS = 60 * 1000;
-// A fresh sign-in (e.g. returning from an OAuth provider) is never treated as "absent".
-const FRESH_SIGNIN_MS = 5 * 60 * 1000;
+// A sign-in that just happened (e.g. clicking an email confirmation/reset link) is never treated as "absent".
+const FRESH_SIGNIN_MS = 30 * 1000;
+// How long a started-but-unfinished OAuth redirect may take.
+const OAUTH_PENDING_KEY = "sealit:oauth-pending";
+const OAUTH_PENDING_MS = 10 * 60 * 1000;
 
 const HEARTBEAT_KEY = "sealit:heartbeat";
 const ACTIVITY_KEY = "sealit:last-activity";
@@ -67,7 +70,15 @@ export function SessionGuard() {
         const signedInAt = session.user.last_sign_in_at
           ? new Date(session.user.last_sign_in_at).getTime()
           : 0;
-        const freshSignIn = now - signedInAt < FRESH_SIGNIN_MS;
+        const oauthStartedAt = readNumber(OAUTH_PENDING_KEY);
+        const returningFromOAuth =
+          oauthStartedAt !== null && now - oauthStartedAt < OAUTH_PENDING_MS;
+        try {
+          window.localStorage.removeItem(OAUTH_PENDING_KEY);
+        } catch {
+          // ignore
+        }
+        const freshSignIn = returningFromOAuth || now - signedInAt < FRESH_SIGNIN_MS;
         const absent = lastBeat !== null && now - lastBeat > ABSENCE_LIMIT_MS;
         const idle = lastActive !== null && now - lastActive > IDLE_LIMIT_MS;
         if (!freshSignIn && (absent || idle)) {

@@ -314,10 +314,10 @@ export default function ProfilePage() {
   const hasEdu = !!profile?.education;
 
   return (
-    <div className="flex h-full gap-0">
+    <div className="flex flex-col gap-0 md:h-full md:flex-row">
 
         {/* ── LEFT PANEL ── */}
-        <aside className="flex w-[300px] shrink-0 flex-col gap-5 overflow-y-auto border-r border-border p-5 xl:w-[340px]">
+        <aside className="flex w-full shrink-0 flex-col gap-5 border-b border-border p-4 md:w-[300px] md:overflow-y-auto md:border-b-0 md:border-r md:p-5 xl:w-[340px]">
 
           {/* Identity */}
           <div className="rounded-2xl border border-border bg-surface p-5">
@@ -499,10 +499,10 @@ export default function ProfilePage() {
         </aside>
 
         {/* ── RIGHT PANEL ── */}
-        <main className="flex min-w-0 flex-1 flex-col gap-5 overflow-y-auto p-5">
+        <main className="flex min-w-0 flex-1 flex-col gap-5 p-4 md:overflow-y-auto md:p-5">
 
           {/* Stack + Domains */}
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <div className="rounded-2xl border border-border bg-surface p-5">
               <div className="mb-4 flex items-center justify-between">
                 <p className="text-[12px] font-semibold uppercase tracking-widest text-muted">Tech Stack</p>
@@ -605,7 +605,7 @@ export default function ProfilePage() {
                   >
                     {bulkAnalysing && bulkProgress ? (
                       <>
-                        <span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-white border-t-transparent" />
+                        <span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-surface border-t-transparent" />
                         {bulkProgress.done}/{bulkProgress.total}
                       </>
                     ) : (
@@ -619,7 +619,7 @@ export default function ProfilePage() {
                   </button>
                 )}
               </div>
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {projects.map((p) => <ProjectCard key={p.id} p={p} />)}
               </div>
             </div>

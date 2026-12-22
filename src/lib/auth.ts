@@ -21,9 +21,20 @@ export async function signInWithProvider(
   const next = intent === "signup" ? POST_SIGNUP_PATH : POST_LOGIN_PATH;
   const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
 
+  // Tell the session guard we're about to leave the site for a while, so the trip
+  // to the provider isn't mistaken for "closed the site and came back later".
+  try {
+    window.localStorage.setItem("sealit:oauth-pending", String(Date.now()));
+  } catch {
+    // ignore
+  }
+
+  // Always make the provider show its account chooser. Otherwise, if you're still
+  // signed in to Google/GitHub, it approves instantly and you land back in the app
+  // without doing anything — which looks like "logout didn't work".
   const { error } = await supabase.auth.signInWithOAuth({
     provider,
-    options: { redirectTo },
+    options: { redirectTo, queryParams: { prompt: "select_account" } },
   });
 
   if (error) throw error;

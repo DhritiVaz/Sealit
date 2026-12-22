@@ -44,7 +44,7 @@ export function MentionCard({
       href={url}
       target="_blank"
       rel="noreferrer"
-      className="group flex items-start gap-3 rounded-xl border border-[#EBEBEB] bg-white p-4 transition-colors hover:border-[#CCCCCA] hover:bg-[#FAFAF8]"
+      className="group flex items-start gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-border-strong hover:bg-surface-subtle"
     >
       {source === "reddit" ? <RedditIcon /> : <HNIcon />}
 
@@ -53,16 +53,16 @@ export function MentionCard({
           <span className="text-[10px] font-bold uppercase tracking-wide text-[#FF6600]">
             {source === "reddit" ? "Reddit" : "HN"}
           </span>
-          <span className="text-[11px] text-[#BBBBBA]">{timeAgo(postedAt)}</span>
+          <span className="text-[11px] text-faint">{timeAgo(postedAt)}</span>
         </div>
         <p className="mb-1 text-[14px] font-semibold leading-snug text-foreground group-hover:text-primary">
           {title}
         </p>
-        <p className="line-clamp-2 text-[13px] leading-relaxed text-[#666662]">{excerpt}</p>
+        <p className="line-clamp-2 text-[13px] leading-relaxed text-muted">{excerpt}</p>
       </div>
 
       <svg
-        className="mt-1 shrink-0 text-[#CCCCCA] transition-colors group-hover:text-[#888884]"
+        className="mt-1 shrink-0 text-faint transition-colors group-hover:text-faint"
         width="16"
         height="16"
         viewBox="0 0 24 24"

@@ -62,7 +62,7 @@ function BoCompanionFloating({ pathname }: { pathname: string }) {
 
   return (
     <div
-      className="pointer-events-none fixed bottom-5 right-5 z-[45] sm:bottom-6 sm:right-6"
+      className="pointer-events-none fixed bottom-[84px] right-4 z-[45] md:bottom-6 md:right-6"
       aria-hidden={false}
     >
       <div

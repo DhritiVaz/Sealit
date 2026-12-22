@@ -2,8 +2,8 @@ import type { Difficulty } from "@/lib/types";
 
 const styles: Record<Difficulty, [string, string]> = {
   Easy: ["bg-primary-light", "text-primary"],
-  Medium: ["bg-[#FFF8ED]", "text-[#7A5010]"],
-  Hard: ["bg-[#F2F2F0]", "text-[#444440]"],
+  Medium: ["bg-[#FFF8ED] dark:bg-[#2B2216]", "text-[#7A5010] dark:text-[#E9BE72]"],
+  Hard: ["bg-surface-muted", "text-secondary"],
 };
 
 export function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {

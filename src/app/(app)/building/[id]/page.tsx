@@ -134,7 +134,7 @@ export default function BuildingDashboardPage() {
 
         <section>
           <div className="mb-2 flex items-start justify-between gap-4">
-            <h2 className="text-[11px] font-semibold uppercase tracking-widest text-[#888884]">
+            <h2 className="text-[11px] font-semibold uppercase tracking-widest text-faint">
               Why this still matters
             </h2>
             <div className="flex shrink-0 items-center gap-2 rounded-full border border-primary/20 bg-primary-light px-3.5 py-1.5">
@@ -152,13 +152,13 @@ export default function BuildingDashboardPage() {
               )}
             </div>
           </div>
-          <p className="mb-5 text-[13px] text-[#888884]">
+          <p className="mb-5 text-[13px] text-faint">
             Live Reddit &amp; Hacker News posts about this problem since you started on {startLabel}.
           </p>
 
           <div className="relative mb-5">
             <svg
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#BBBBBA]"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-faint"
               width="16"
               height="16"
               viewBox="0 0 24 24"
@@ -174,12 +174,12 @@ export default function BuildingDashboardPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search mentions…"
-              className="w-full rounded-lg border border-[#E8E8E8] bg-[#FAFAF8] py-2 pl-10 pr-4 text-sm text-foreground outline-none transition-colors placeholder:text-[#BBBBBA] focus:border-primary/30 focus:bg-white"
+              className="w-full rounded-lg border border-border bg-surface-subtle py-2 pl-10 pr-4 text-sm text-foreground outline-none transition-colors placeholder:text-faint focus:border-primary/30 focus:bg-surface"
             />
           </div>
 
           {filteredPosts.length === 0 ? (
-            <div className="rounded-xl border border-[#EBEBEB] bg-white px-5 py-10 text-center text-[13px] text-[#888884]">
+            <div className="rounded-xl border border-border bg-surface px-5 py-10 text-center text-[13px] text-faint">
               {search.trim()
                 ? "No mentions match your search."
                 : "No new mentions yet — we check every 30 seconds."}
@@ -202,7 +202,7 @@ export default function BuildingDashboardPage() {
               {hasMore && (
                 <button
                   onClick={() => setVisibleCount((c) => c + INITIAL_VISIBLE)}
-                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#EBEBEB] bg-white py-3 text-[13px] font-semibold text-[#666662] transition-colors hover:border-[#CCCCCA] hover:bg-[#FAFAF8]"
+                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface py-3 text-[13px] font-semibold text-muted transition-colors hover:border-border-strong hover:bg-surface-subtle"
                 >
                   Load more mentions
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

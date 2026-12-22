@@ -43,7 +43,7 @@ export default function SavedPage() {
     <div className="px-6 py-10 md:px-8">
         <div className="mb-9 pb-2">
           <h1 className="mb-1 text-[28px] font-bold tracking-tight text-foreground">Saved</h1>
-          <p className="text-[13px] text-[#AAAAAA]">
+          <p className="text-[13px] text-faint">
             {loading
               ? "Loading…"
               : saved.length === 0
@@ -54,13 +54,13 @@ export default function SavedPage() {
 
         {!loading && saved.length === 0 ? (
           <div className="py-20 text-center">
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-[14px] border border-[#EBEBEB]">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CCCCCA" strokeWidth="1.5">
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-[14px] border border-border">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="stroke-faint" strokeWidth="1.5">
                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
               </svg>
             </div>
             <p className="mb-2 text-lg font-semibold tracking-tight text-foreground">Nothing saved yet</p>
-            <p className="mx-auto max-w-[280px] text-sm leading-relaxed text-[#AAAAAA]">
+            <p className="mx-auto max-w-[280px] text-sm leading-relaxed text-faint">
               Click Save on any problem in your feed to bookmark it here.
             </p>
           </div>
@@ -70,7 +70,7 @@ export default function SavedPage() {
               <Link
                 key={problem.id}
                 href={`/problem/${problem.id}`}
-                className="block rounded-[10px] border border-border bg-white p-5 transition-colors hover:border-[#CCCCCA]"
+                className="block rounded-[10px] border border-border bg-surface p-5 transition-colors hover:border-border-strong"
               >
                 <div className="mb-2 flex items-center justify-between">
                   <span className="text-[10px] font-semibold uppercase tracking-widest text-primary">
@@ -81,7 +81,7 @@ export default function SavedPage() {
                 <p className="mb-4 line-clamp-3 text-sm font-semibold leading-snug tracking-tight text-foreground">
                   {problem.headline}
                 </p>
-                <div className="mt-2 text-[10px] text-[#BBBBBA]">
+                <div className="mt-2 text-[10px] text-faint">
                   Saved {formatSavedDate(savedAt)}
                 </div>
               </Link>

@@ -69,14 +69,14 @@ function SampleProblemCard() {
 
   if (!problem) {
     return (
-      <div className="rounded-2xl border border-dashed border-[#E8E8E4] bg-white p-5 text-center text-[12px] text-muted">
+      <div className="rounded-2xl border border-dashed border-border bg-surface p-5 text-center text-[12px] text-muted">
         Live problem cards appear here after your first scrape.
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-[#E8E8E4] bg-white p-5 shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
+    <div className="rounded-2xl border border-border bg-surface p-5 shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
       <div className="mb-3 flex items-center justify-between gap-2">
         <span className="text-[10px] font-semibold uppercase tracking-widest text-primary">
           {problem.domain}
@@ -91,7 +91,7 @@ function SampleProblemCard() {
       </p>
       <div className="flex items-center justify-between">
         <DifficultyBadge difficulty={problem.difficulty} />
-        <span className="text-[10px] text-[#BBBBBA]">{problem.time_estimate}</span>
+        <span className="text-[10px] text-faint">{problem.time_estimate}</span>
       </div>
     </div>
   );
@@ -103,7 +103,7 @@ function StatPills() {
       {["Daily scrape", "24h feed window", "6+ domains"].map((label) => (
         <span
           key={label}
-          className="rounded-full border border-[#EBEBEB] bg-white px-3 py-1 text-[11px] font-medium text-[#666662]"
+          className="rounded-full border border-border bg-surface px-3 py-1 text-[11px] font-medium text-muted"
         >
           {label}
         </span>
@@ -161,7 +161,7 @@ export function AuthAside({ variant }: { variant: "login" | "signup" | "forgot" 
           <FeatureList items={SIGNUP_FEATURES} />
         </div>
         <SampleProblemCard />
-        <p className="mt-6 text-[12px] text-[#BBBBBA]">
+        <p className="mt-6 text-[12px] text-faint">
           <LiveCounter />
         </p>
       </div>
@@ -188,7 +188,7 @@ export function AuthAside({ variant }: { variant: "login" | "signup" | "forgot" 
       <SampleProblemCard />
       <div className="mt-6 space-y-3">
         <StatPills />
-        <p className="text-[12px] text-[#BBBBBA]">
+        <p className="text-[12px] text-faint">
           <LiveCounter />
         </p>
       </div>
@@ -200,8 +200,8 @@ export function AuthMobilePerks({ variant }: { variant: "login" | "signup" }) {
   const items = variant === "login" ? LOGIN_FEATURES : SIGNUP_FEATURES;
 
   return (
-    <div className="mb-8 rounded-xl border border-[#EBEBEB] bg-white p-4 lg:hidden">
-      <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#AAAAAA]">
+    <div className="mb-8 rounded-xl border border-border bg-surface p-4 lg:hidden">
+      <p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-faint">
         Why Sealit
       </p>
       <ul className="space-y-2.5">

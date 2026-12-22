@@ -53,7 +53,23 @@ const WIDTH_KEY = "sealit_sidebar_width";
 function AppShellInner({ children }: { children: React.ReactNode }) {
   const { savedCount, buildingCount, refresh: refreshNavCounts } = useNavCounts();
   const pathname = usePathname();
-  const { open, close } = useSidebar();
+  const { open: desktopOpen } = useSidebar();
+  // Phones get a slide-over drawer (closed by default) instead of the desktop rail.
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const open = isMobile ? true : desktopOpen;
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // Close the drawer whenever the route changes.
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   const [sidebarWidth, setSidebarWidth] = useState(DEFAULT_WIDTH);
   const [resizing, setResizing] = useState(false);
@@ -125,7 +141,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
       href={href}
       title={!open ? label : undefined}
       aria-label={label}
-      onClick={() => { if (window.innerWidth < 768 && open) close(); }}
+      onClick={() => setMobileOpen(false)}
       className={`relative flex min-h-[42px] items-center rounded-lg transition-colors duration-200 ${
         open ? "gap-3 px-3 py-2.5 text-sm" : "justify-center p-2.5"
       } ${
@@ -151,35 +167,52 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
     pathname === "/feed" ||
     (pathname.startsWith("/problem") && !pathname.startsWith("/building"));
 
-  const showSidebarThemeToggle = pathname !== "/profile";
-
   const currentWidth = open ? sidebarWidth : COLLAPSED_WIDTH;
+
+  const tabs = [
+    { href: "/feed", label: "Feed", icon: feedIcon, active: feedActive, badge: undefined as number | undefined },
+    { href: "/building", label: "Building", icon: buildIcon, active: pathname.startsWith("/building"), badge: buildingCount || undefined },
+    { href: "/saved", label: "Saved", icon: saveIcon, active: pathname === "/saved", badge: savedCount || undefined },
+    { href: "/profile", label: "Profile", icon: profileIcon, active: pathname === "/profile", badge: undefined as number | undefined },
+  ];
 
   return (
     <NavCountsContext.Provider value={{ refreshNavCounts }}>
     {/* Apply col-resize cursor to the whole page during drag so it doesn't flicker */}
     <div
-      className="flex h-screen overflow-hidden animate-fade-in bg-surface"
+      className="flex h-[100dvh] flex-col overflow-hidden animate-fade-in bg-surface md:flex-row"
       style={resizing ? { cursor: "col-resize", userSelect: "none" } : undefined}
     >
-      {open && (
+      {/* Mobile top bar */}
+      <header className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-surface px-3 md:hidden">
         <button
           type="button"
-          className="fixed inset-0 z-40 bg-black/20 md:hidden"
-          onClick={close}
-          aria-label="Close sidebar"
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open menu"
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-muted hover:bg-surface-muted hover:text-foreground"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <Logo className="text-[18px]" />
+        <ThemeToggle />
+      </header>
+
+      {isMobile && mobileOpen && (
+        <button
+          type="button"
+          className="fixed inset-0 z-40 bg-black/40 md:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-label="Close menu"
         />
       )}
 
       <aside
-        className={`relative flex shrink-0 flex-col overflow-hidden border-r border-border bg-surface ${
-          !resizing ? "transition-[width] duration-300 ease-in-out" : ""
-        } ${
-          open
-            ? "fixed inset-y-0 left-0 z-50 md:relative md:z-auto"
-            : "relative z-auto"
-        }`}
-        style={{ width: currentWidth }}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[280px] shrink-0 flex-col overflow-hidden border-r border-border bg-surface transition-transform duration-300 ease-in-out md:relative md:z-auto md:w-[var(--sbw)] md:translate-x-0 ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        } ${!resizing ? "md:transition-[width]" : "md:transition-none"}`}
+        style={{ ["--sbw" as string]: `${currentWidth}px` }}
       >
         {/* Header: Logo left, hamburger right */}
         <div className={`flex min-h-[57px] shrink-0 items-center py-3.5 ${open ? "px-3" : "justify-center px-2"}`}>
@@ -188,7 +221,15 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
               <Logo className="text-[17px]" />
             </div>
           )}
-          <SidebarToggle />
+          <span className="hidden md:block"><SidebarToggle /></span>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close menu"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-muted hover:bg-surface-muted hover:text-foreground md:hidden"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
         </div>
 
         {/* Nav items */}
@@ -221,7 +262,7 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
                       href={href}
                       title={!open ? project.repo_name : undefined}
                       aria-label={project.repo_name}
-                      onClick={() => { if (window.innerWidth < 768 && open) close(); }}
+                      onClick={() => setMobileOpen(false)}
                       className={`flex min-h-[38px] items-center rounded-lg transition-colors duration-200 ${
                         open ? "gap-3 px-3 py-2 text-[13px]" : "justify-center p-2.5"
                       } ${
@@ -240,11 +281,10 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
           )}
         </div>
 
-        {showSidebarThemeToggle && (
-          <div className={`mt-auto ${open ? "flex items-center justify-between px-3 py-3" : "flex justify-center py-3"}`}>
-            <ThemeToggle />
-          </div>
-        )}
+        <div className={`mt-auto border-t border-border ${open ? "flex items-center justify-between px-3 py-3" : "flex justify-center py-3"}`}>
+          {open && <span className="text-[13px] font-medium text-muted">Appearance</span>}
+          <ThemeToggle />
+        </div>
 
         {/* Drag handle — right edge of sidebar */}
         {open && (
@@ -256,9 +296,35 @@ function AppShellInner({ children }: { children: React.ReactNode }) {
         )}
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-surface">
-        <main className="flex-1 overflow-y-auto bg-surface">{children}</main>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-surface">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden bg-surface">{children}</main>
       </div>
+
+      {/* Mobile bottom tab bar */}
+      <nav
+        aria-label="Primary"
+        className="grid shrink-0 grid-cols-4 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
+      >
+        {tabs.map((t) => (
+          <Link
+            key={t.href}
+            href={t.href}
+            className={`relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+              t.active ? "text-primary" : "text-muted"
+            }`}
+          >
+            <span className="relative">
+              {t.icon}
+              {t.badge ? (
+                <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold text-white">
+                  {t.badge}
+                </span>
+              ) : null}
+            </span>
+            {t.label}
+          </Link>
+        ))}
+      </nav>
     </div>
     </NavCountsContext.Provider>
   );

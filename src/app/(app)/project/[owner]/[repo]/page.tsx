@@ -26,7 +26,7 @@ function ScoreRing({ score }: { score: number }) {
   return (
     <div className="flex flex-col items-center gap-3">
       <svg width="168" height="168" viewBox="0 0 168 168">
-        <circle cx="84" cy="84" r={radius} fill="none" stroke="#F0F0EE" strokeWidth="12" />
+        <circle cx="84" cy="84" r={radius} fill="none" className="stroke-surface-muted" strokeWidth="12" />
         <circle
           cx="84" cy="84" r={radius}
           fill="none"
@@ -38,7 +38,7 @@ function ScoreRing({ score }: { score: number }) {
           style={{ transition: "stroke-dasharray 1.2s ease" }}
         />
         <text x="84" y="78" textAnchor="middle" fontSize="34" fontWeight="800" fill={color}>{clamped}</text>
-        <text x="84" y="100" textAnchor="middle" fontSize="13" fill="#AAAAAA">/ 100</text>
+        <text x="84" y="100" textAnchor="middle" fontSize="13" className="fill-faint">/ 100</text>
       </svg>
       <span className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest ${labelColor}`}>{label}</span>
     </div>
@@ -47,7 +47,7 @@ function ScoreRing({ score }: { score: number }) {
 
 function StatBadge({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-border bg-white p-4">
+    <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-4">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/8 text-primary">
         {icon}
       </div>
@@ -152,13 +152,13 @@ export default function ProjectAnalyticsPage() {
           <div className="mb-2 flex flex-wrap items-center gap-2.5">
             <h1 className="text-[32px] font-extrabold tracking-tight text-foreground">{repo}</h1>
             {langColor && project?.language && (
-              <span className="flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-[12px] font-semibold text-foreground">
+              <span className="flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-[12px] font-semibold text-foreground">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: langColor }} />
                 {project.language}
               </span>
             )}
             {project?.stars != null && project.stars > 0 && (
-              <span className="flex items-center gap-1 rounded-full border border-border bg-white px-3 py-1 text-[12px] font-semibold text-muted">
+              <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 text-[12px] font-semibold text-muted">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b" stroke="none">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
@@ -176,7 +176,7 @@ export default function ProjectAnalyticsPage() {
               href={project?.repo_url ?? `https://github.com/${owner}/${repo}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-lg border border-border bg-white px-3 py-1.5 text-[12px] font-semibold text-foreground hover:bg-surface-muted"
+              className="flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-[12px] font-semibold text-foreground hover:bg-surface-muted"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.72-4.03-1.42-4.03-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.7.8.58C20.56 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z" />
@@ -196,7 +196,7 @@ export default function ProjectAnalyticsPage() {
             <button
               onClick={runAnalysis}
               disabled={analyzing}
-              className="rounded-xl border border-border bg-white px-5 py-2.5 text-[13px] font-semibold text-foreground transition-colors hover:bg-surface-muted disabled:opacity-50"
+              className="rounded-xl border border-border bg-surface px-5 py-2.5 text-[13px] font-semibold text-foreground transition-colors hover:bg-surface-muted disabled:opacity-50"
             >
               {analyzing ? "Re-analyzing…" : "↻ Refresh"}
             </button>
@@ -228,7 +228,7 @@ export default function ProjectAnalyticsPage() {
       )}
 
       {!loading && !analysis && !analyzing && (
-        <div className="flex flex-col items-center rounded-3xl border border-border bg-white py-24 text-center">
+        <div className="flex flex-col items-center rounded-3xl border border-border bg-surface py-24 text-center">
           <BoMascot size={100} intensity="lively" excited />
           <h2 className="mt-6 text-2xl font-bold text-foreground">Starting analysis…</h2>
           <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-muted">
@@ -238,7 +238,7 @@ export default function ProjectAnalyticsPage() {
       )}
 
       {analyzing && !analysis && (
-        <div className="flex flex-col items-center rounded-3xl border border-border bg-white py-24 text-center">
+        <div className="flex flex-col items-center rounded-3xl border border-border bg-surface py-24 text-center">
           <BoMascot size={100} intensity="lively" excited />
           <h2 className="mt-6 text-2xl font-bold text-foreground">Analysing {repo}…</h2>
           <p className="mt-2 text-[14px] text-muted">Reading README, checking competitors, running numbers…</p>
@@ -249,7 +249,7 @@ export default function ProjectAnalyticsPage() {
         <div className="space-y-5">
 
           {/* ── SCORE HERO ── */}
-          <div className="rounded-3xl border border-border bg-white p-8">
+          <div className="rounded-3xl border border-border bg-surface p-8">
             <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-center">
               <ScoreRing score={analysis.completeness_score} />
               <div className="flex-1">
@@ -282,12 +282,12 @@ export default function ProjectAnalyticsPage() {
 
           {/* ── PROBLEM + BO ── */}
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="rounded-3xl border border-border bg-white p-7">
+            <div className="rounded-3xl border border-border bg-surface p-7">
               <p className="mb-3 text-[11px] font-bold uppercase tracking-widest text-muted">What it solves</p>
               <p className="text-[15px] leading-relaxed text-foreground line-clamp-5">{analysis.problem_solved}</p>
             </div>
 
-            <div className="flex items-start gap-4 rounded-3xl border border-border bg-white p-7">
+            <div className="flex items-start gap-4 rounded-3xl border border-border bg-surface p-7">
               <div className="shrink-0 mt-1">
                 <BoMascot size={64} intensity="subtle" excited />
               </div>
@@ -299,11 +299,11 @@ export default function ProjectAnalyticsPage() {
           </div>
 
           {/* ── IMPROVEMENTS ── */}
-          <div className="rounded-3xl border border-border bg-white p-7">
+          <div className="rounded-3xl border border-border bg-surface p-7">
             <p className="mb-5 text-[11px] font-bold uppercase tracking-widest text-muted">How to make it better</p>
             <div className="grid gap-3 sm:grid-cols-2">
               {analysis.improvements.map((item, i) => (
-                <div key={i} className="flex items-start gap-3 rounded-2xl bg-[#F7F7F5] px-4 py-3.5">
+                <div key={i} className="flex items-start gap-3 rounded-2xl bg-background px-4 py-3.5">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-white">
                     {i + 1}
                   </span>
@@ -315,7 +315,7 @@ export default function ProjectAnalyticsPage() {
 
           {/* ── COMPETITORS + UNIQUE ANGLE ── */}
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="rounded-3xl border border-border bg-white p-7">
+            <div className="rounded-3xl border border-border bg-surface p-7">
               <p className="mb-5 text-[11px] font-bold uppercase tracking-widest text-muted">Competitors</p>
               {analysis.competitors.length === 0 ? (
                 <div className="flex items-center gap-3 rounded-2xl bg-emerald-50 px-4 py-4">
@@ -327,7 +327,7 @@ export default function ProjectAnalyticsPage() {
               ) : (
                 <div className="space-y-3">
                   {analysis.competitors.map((c, i) => (
-                    <div key={i} className="flex items-center gap-3 rounded-2xl bg-[#F7F7F5] px-4 py-3.5">
+                    <div key={i} className="flex items-center gap-3 rounded-2xl bg-background px-4 py-3.5">
                       <div className="flex-1 min-w-0">
                         <p className="text-[14px] font-bold text-foreground">{c.name}</p>
                         <p className="text-[12px] text-muted line-clamp-1">{c.how_different}</p>
@@ -337,7 +337,7 @@ export default function ProjectAnalyticsPage() {
                           href={c.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="shrink-0 rounded-lg border border-border bg-white px-3 py-1.5 text-[11px] font-semibold text-primary hover:bg-primary/5"
+                          className="shrink-0 rounded-lg border border-border bg-surface px-3 py-1.5 text-[11px] font-semibold text-primary hover:bg-primary/5"
                         >
                           Visit →
                         </Link>

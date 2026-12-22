@@ -189,7 +189,7 @@ export default function OnboardingPage() {
   if (mode === "links") {
     return (
       <div className="animate-fade-in min-h-screen">
-        <NavBar right={<span className="text-xs font-medium text-[#AAAAAA]">Setup</span>} />
+        <NavBar right={<span className="text-xs font-medium text-faint">Setup</span>} />
 
         <div className="mx-auto max-w-[600px] px-10 pb-32 pt-20">
           <h1 className="mb-3 text-[44px] font-bold leading-tight tracking-tight text-foreground">
@@ -204,7 +204,7 @@ export default function OnboardingPage() {
             onChange={(e) => { setLinks(e.target.value); setAnalyzeError(""); }}
             placeholder={"https://github.com/yourusername\nhttps://linkedin.com/in/yourprofile\nhttps://yourportfolio.dev"}
             rows={5}
-            className="w-full rounded-xl border border-[#E0E0DC] bg-white px-4 py-3.5 text-sm text-foreground placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
+            className="w-full rounded-xl border border-border bg-surface px-4 py-3.5 text-sm text-foreground placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
           />
 
           {analyzeError && (
@@ -221,7 +221,7 @@ export default function OnboardingPage() {
             </button>
             <button
               onClick={() => setMode("manual-stack")}
-              className="rounded-lg border border-[#E0E0DC] px-6 py-3.5 text-[15px] font-medium text-[#555550] transition-colors hover:border-[#999995]"
+              className="rounded-lg border border-border px-6 py-3.5 text-[15px] font-medium text-secondary transition-colors hover:border-border-strong"
             >
               Fill in manually
             </button>
@@ -236,10 +236,10 @@ export default function OnboardingPage() {
     <div className="animate-fade-in min-h-screen">
       <NavBar
         right={
-          <span className="text-xs font-medium text-[#AAAAAA]">Step {manualStep} of 3</span>
+          <span className="text-xs font-medium text-faint">Step {manualStep} of 3</span>
         }
       />
-      <div className="h-0.5 overflow-hidden bg-[#EBEBEB]">
+      <div className="h-0.5 overflow-hidden bg-surface-muted">
         <div
           className="h-0.5 rounded bg-primary transition-all duration-300"
           style={{ width: `${manualPct}%` }}
@@ -265,7 +265,7 @@ export default function OnboardingPage() {
                     className={`rounded-lg border-[1.5px] px-5 py-2.5 text-sm font-medium transition-all ${
                       on
                         ? "border-primary bg-primary font-semibold text-white shadow-sm"
-                        : "border-[#E0E0DC] bg-white text-[#555550] hover:border-[#CCCCCA]"
+                        : "border-border bg-surface text-secondary hover:border-border-strong"
                     }`}
                   >
                     {s}
@@ -294,7 +294,7 @@ export default function OnboardingPage() {
                     className={`rounded-full border px-4 py-1.5 text-[13px] font-medium transition-all ${
                       on
                         ? "border-primary bg-primary font-semibold text-white shadow-sm"
-                        : "border-[#E0E0DC] bg-white text-muted hover:border-[#CCCCCA]"
+                        : "border-border bg-surface text-muted hover:border-border-strong"
                     }`}
                   >
                     {d}
@@ -323,7 +323,7 @@ export default function OnboardingPage() {
                     className={`rounded-xl border-2 px-6 py-5 text-left text-lg font-semibold transition-all ${
                       on
                         ? "border-primary bg-primary text-white shadow-sm"
-                        : "border-[#E0E0DC] bg-white text-foreground hover:border-[#CCCCCA]"
+                        : "border-border bg-surface text-foreground hover:border-border-strong"
                     }`}
                   >
                     {g.label}
@@ -341,7 +341,7 @@ export default function OnboardingPage() {
               if (mode === "manual-domains") setMode("manual-stack");
               if (mode === "manual-goal") setMode("manual-domains");
             }}
-            className="rounded-lg border border-[#E0E0DC] px-6 py-3 text-sm font-medium text-[#555550] transition-colors hover:border-[#999995]"
+            className="rounded-lg border border-border px-6 py-3 text-sm font-medium text-secondary transition-colors hover:border-border-strong"
           >
             ← Back
           </button>
