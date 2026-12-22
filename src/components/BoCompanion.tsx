@@ -36,7 +36,7 @@ function BoCompanionFloating({ pathname }: { pathname: string }) {
   const [visible, setVisible] = useState(false);
 
   const bubbleText = passwordHidden
-    ? "♪ La la la… I didn't see anything."
+    ? "La la la… I didn't see anything."
     : excited
       ? "Let's go!"
       : bubble;

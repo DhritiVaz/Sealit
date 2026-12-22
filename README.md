@@ -1,166 +1,256 @@
+<div align="center">
+
+<img src="public/bo-mascot.png" alt="Bo, the Sealit mascot" width="110" />
+
 # Sealit
 
 **Build things that need to exist.**
 
-Sealit scrapes real, unsolved problems from Reddit and Hacker News, structures them into
-build-ready briefs with Gemini, and delivers a feed personalized to your stack — so you always
-know what to build next.
+Sealit scrapes real, unsolved problems from Reddit and Hacker News, turns them into build-ready
+briefs with Gemini, and serves a feed matched to your stack, so you always know what to build next.
 
-<p align="left">
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-14-000000?logo=next.js&logoColor=white">
-  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?logo=supabase&logoColor=white">
-  <img alt="Gemini" src="https://img.shields.io/badge/Gemini-AI-8E75B2?logo=googlegemini&logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white">
-  <img alt="Vercel" src="https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white">
-</p>
+<br />
 
----
+<img alt="Next.js" src="https://img.shields.io/badge/Next.js_14-000000?style=for-the-badge&logo=next.js&logoColor=white">
+<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
+<img alt="Supabase" src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white">
+<img alt="Gemini" src="https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white">
+<img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
+<img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
 
-## Screenshots
+<br />
+<br />
 
-<!--
-  Drop your screenshots into docs/screenshots/ using the filenames below and
-  they'll render automatically — no README changes needed.
--->
+[Features](#features) &nbsp;|&nbsp; [How it works](#how-it-works) &nbsp;|&nbsp; [Quick start](#quick-start) &nbsp;|&nbsp; [Configuration](#configuration) &nbsp;|&nbsp; [Deploying](#deploying-to-vercel) &nbsp;|&nbsp; [Project structure](#project-structure)
 
-| Landing | Feed |
-|---|---|
-| ![Landing page](docs/screenshots/landing.png) | ![Personalized feed](docs/screenshots/feed.png) |
+<br />
 
-| Problem Detail | Onboarding |
-|---|---|
-| ![Problem detail with Gemini build ideas](docs/screenshots/problem-detail.png) | ![Onboarding — stack and domain picker](docs/screenshots/onboarding.png) |
+<img src="docs/screenshots/feed.png" alt="The Sealit feed" width="92%" />
 
-| Building Tracker | Project Analytics |
-|---|---|
-| ![Building tracker](docs/screenshots/building.png) | ![GitHub project analytics](docs/screenshots/project-analytics.png) |
+</div>
 
----
+<br />
 
 ## Features
 
-- **Personalized feed** — problem cards ranked and tagged for your exact stack, sourced live from Reddit and Hacker News
-- **AI structuring** — Gemini turns raw posts into headline, context, difficulty, time estimate, and an honest "does a solution already exist?" score, so solved problems get filtered out automatically
-- **Build ideas** — Gemini generates 3 concrete weekend-buildable projects per problem, referencing your actual stack by name
-- **Onboarding via links** — paste your GitHub/LinkedIn/portfolio URLs (or connect GitHub OAuth) and Gemini extracts your stack, domains, experience, and certifications automatically
-- **GitHub project analytics** — synced repos get an AI completeness score, competitor comparison, and gap analysis at `/project/[owner]/[repo]`
-- **Saved problems & building tracker** — bookmark problems, track them through idea → MVP → shipped
-- **Live scraper** — manual "Run scraper" trigger plus a scheduled cron job, with a toast when new problems land
-- **Solution-gap score** — every problem carries a 0–100 score showing how underserved it is, so you can spot the biggest gaps first
-- **Auth** — email/password and Google/GitHub OAuth via Supabase, with onboarding-completion gating
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## Tech Stack
+### A feed that knows your stack
+Problem cards are ranked and tagged for your stack, sourced live from Reddit and Hacker News, with
+search, domain filters and grid or list views.
+
+</td>
+<td width="50%" valign="top">
+
+### AI that does the reading
+Gemini turns a raw post into a headline, context, difficulty, time estimate and an honest
+"does a solution already exist?" score. Solved problems are filtered out automatically.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Build ideas on demand
+Open any problem and Gemini proposes three concrete, weekend-sized projects that name your actual
+stack.
+
+</td>
+<td width="50%" valign="top">
+
+### Onboarding from links
+Paste your GitHub, LinkedIn or portfolio URL, or connect GitHub, and Gemini extracts your stack,
+domains, experience and certifications.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Project analytics
+Synced GitHub repos get a completeness score, competitor comparison and gap analysis at
+`/project/[owner]/[repo]`.
+
+</td>
+<td width="50%" valign="top">
+
+### Saved problems and a build tracker
+Bookmark problems and move them from idea to MVP to shipped, with fresh Reddit and Hacker News
+mentions pulled in as you build.
+
+</td>
+</tr>
+</table>
+
+**Also included:** email and Google/GitHub sign-in, onboarding gating, light and dark themes, a
+mobile layout with a bottom tab bar, and automatic sign-out after 30 minutes idle or when the site
+has been closed.
+
+## Screenshots
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/screenshots/landing.png" alt="Landing page" /><br /><sub><b>Landing</b></sub></td>
+<td align="center" width="50%"><img src="docs/screenshots/onboarding.png" alt="Onboarding" /><br /><sub><b>Onboarding</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/screenshots/problem-detail.png" alt="Problem detail with Gemini build ideas" /><br /><sub><b>Problem detail and build ideas</b></sub></td>
+<td align="center" width="50%"><img src="docs/screenshots/building.png" alt="Building tracker" /><br /><sub><b>Building tracker</b></sub></td>
+</tr>
+<tr>
+<td align="center" colspan="2"><img src="docs/screenshots/project-analytics.png" alt="GitHub project analytics" width="75%" /><br /><sub><b>Project analytics</b></sub></td>
+</tr>
+</table>
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Reddit and<br/>Hacker News] --> B[Scraper<br/>Axios + Cheerio]
+    B --> C{Gemini}
+    C -->|structure the post<br/>score existing solutions| D[Filter<br/>drop score 7 or higher]
+    D --> E[(Supabase<br/>deduped by URL)]
+    E --> F[Your feed]
+    G[Your profile<br/>and stack] --> F
+    F --> H[Build ideas,<br/>saved, tracker]
+```
+
+1. **Scrape.** r/SomebodyMakeThis, r/startups, r/entrepreneur, r/nocode, r/SideProject, r/webdev and
+   targeted Ask HN queries.
+2. **Structure.** Each post goes to Gemini, which returns a problem card and a solution-exists score.
+3. **Filter.** Anything with a solid, widely adopted solution already (score 7 or higher) is dropped.
+4. **Store.** New problems are saved to Supabase and deduplicated by source URL.
+5. **Serve.** The feed polls every 15 seconds and shows a toast when something new lands.
+
+The scraper runs once a day through Vercel Cron, or on demand from the **Scrape** button in the feed.
+If the Gemini spending cap is hit mid-run, the pipeline stops cleanly and reports it instead of
+silently dropping posts.
+
+## Tech stack
 
 | Layer | Choice |
 |---|---|
 | Framework | [Next.js 14](https://nextjs.org/) (App Router), React 18, TypeScript |
-| Styling | Tailwind CSS |
-| Database & Auth | [Supabase](https://supabase.com/) (Postgres + Row Level Security + Auth) |
-| AI | [Gemini API](https://ai.google.dev/) — post structuring, build ideas, profile/project analysis |
-| Scraping | Axios + Cheerio (Reddit, HN Algolia/Firebase API) |
+| Styling | Tailwind CSS with CSS-variable theming, Framer Motion |
+| Database and auth | [Supabase](https://supabase.com/) (Postgres, Row Level Security, Auth) |
+| AI | [Gemini API](https://ai.google.dev/) for post structuring, build ideas, and profile and project analysis |
+| Scraping | Axios and Cheerio (Reddit, Hacker News Algolia and Firebase APIs) |
 | Scheduling | Vercel Cron |
-| Deployment | Vercel |
+| Hosting | Vercel |
 
-## Quick Start
+## Quick start
+
+**Prerequisites:** Node.js 18 or newer, a [Supabase](https://supabase.com/) project, and a
+[Gemini API key](https://aistudio.google.com/apikey).
 
 ```bash
+git clone <your-repo-url>
 cd sealit-app
 npm install
-cp .env.example .env.local
-# Fill in GEMINI_API_KEY and the Supabase keys (see below), then run supabase/schema.sql once
+cp .env.example .env.local     # then fill in the values below
+```
+
+1. Open the Supabase SQL editor and run [`supabase/schema.sql`](supabase/schema.sql). It is
+   idempotent, so it is safe to re-run whenever the schema changes.
+2. *(Optional)* Enable Google and GitHub under **Authentication, Providers** for OAuth sign-in.
+3. Start the app:
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000), sign up, and click **Scrape** in the feed to
+pull in your first problems.
 
-## Environment Variables
+## Configuration
+
+<details open>
+<summary><b>Environment variables</b></summary>
+
+<br />
 
 | Variable | Required | Description |
 |---|---|---|
-| `GEMINI_API_KEY` | Recommended | Powers AI structuring, build suggestions, and project analysis |
-| `GEMINI_MODEL` | Optional | Overrides the default model (`gemini-2.5-flash-lite`) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Required | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Required | Supabase anon key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Required | Used for the scraper's writes and for all signed-in-user writes (save/build/profile/GitHub sync). RLS rejects those writes on the anon key alone, since server code doesn't attach a per-request user JWT — Supabase → Settings → API → `service_role` |
-| `CRON_SECRET` | Required in production | Protects `/api/cron/scrape`; the route now fails closed (401) outside development if this isn't set |
-| `GITHUB_TOKEN` | Optional | Raises the GitHub API rate limit from 60/hr to 5000/hr for project-analytics/onboarding GitHub calls |
+| `GEMINI_API_KEY` | Yes | Powers structuring, build suggestions and project analysis |
+| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | Supabase anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Yes | Used by the scraper and all signed-in writes (save, build, profile, GitHub sync). Row Level Security rejects these writes on the anon key alone. Find it under Supabase, Settings, API |
+| `CRON_SECRET` | Yes, in production | Protects `/api/cron/scrape`. The route returns 401 outside development when this is unset |
+| `GEMINI_MODEL` | No | Overrides the default model (`gemini-2.5-flash-lite`) |
+| `GITHUB_TOKEN` | No | Raises the GitHub API limit from 60 to 5000 requests per hour |
 
-Supabase is required: sign-in, the feed, saved problems and the building tracker all depend on it.
-Without it, the middleware redirects every app route to `/login`.
+Supabase is required. Without it the middleware redirects every app route to `/login`.
 
-## Supabase Setup
+</details>
 
-1. Create a Supabase project.
-2. Run [`supabase/schema.sql`](supabase/schema.sql) in the SQL editor. It's idempotent — safe to
-   re-run any time the schema changes (new columns/tables use `IF NOT EXISTS` guards), so re-run
-   it whenever you pull changes that touch the schema.
-3. Add the project URL and keys to `.env.local`.
-4. Enable the Google/GitHub providers under **Authentication → Providers** if you want OAuth login.
+<details>
+<summary><b>API routes</b></summary>
 
-## Scraping Pipeline
-
-Runs automatically once a day (06:00 UTC) via Vercel Cron (`vercel.json`), or on demand from the
-"⚡ Run scraper" button in the feed:
-
-1. Scrape r/SomebodyMakeThis, r/startups, r/entrepreneur, r/nocode, r/SideProject, r/webdev, and
-   targeted Ask HN queries
-2. Send each raw post to Gemini → structured problem card + solution-exists score
-3. Drop anything with a solid, widely-adopted solution already (score ≥ 7)
-4. Store new problems in Supabase, deduped by source URL
-5. Feed polls every 15s → toast on new problem
-
-If the Gemini spending cap is hit mid-run, the pipeline stops cleanly and surfaces a clear error
-instead of silently dropping posts — check the response from `/api/scrape` or the cron logs.
-
-> **Vercel plans**: `vercel.json` is set to `0 6 * * *` (daily), which works on the Hobby plan. Hobby
-> rejects any cron that runs more than once a day. On Pro you can use something tighter, e.g.
-> `*/30 * * * *`. The "⚡ Scrape" button in the feed always works on demand.
-
-## API Routes
+<br />
 
 | Route | Method | Description |
 |---|---|---|
-| `/api/problems` | GET | List problems (last 24h) |
+| `/api/problems` | GET | List recent problems |
 | `/api/problems/[id]` | GET | Single problem |
 | `/api/suggest` | POST | Gemini build ideas for the user's stack |
 | `/api/scrape` | POST | Manual scrape trigger |
 | `/api/cron/scrape` | GET | Scheduled scrape (Vercel Cron, daily) |
 | `/api/stats` | GET | Live builder counter stats |
-| `/api/profile/analyze-links` | POST | Extract stack/domains/profile from onboarding links |
-| `/api/user/profile` | GET/PUT | User onboarding profile |
-| `/api/user/saved` | GET/POST/DELETE | Saved problems |
-| `/api/user/building` | GET/POST/PATCH | Building tracker |
-| `/api/user/projects` | GET/POST | Sync and list GitHub repos |
-| `/api/project/[owner]/[repo]` | GET | AI analysis for a synced repo |
+| `/api/building-activity/[id]` | GET | Related posts and issues for a problem you are building |
+| `/api/profile/analyze-links` | POST | Extract stack, domains and profile from onboarding links |
+| `/api/user/profile` | GET, PUT | Onboarding profile |
+| `/api/user/saved` | GET, POST, DELETE | Saved problems |
+| `/api/user/building` | GET, POST, PATCH | Building tracker |
+| `/api/user/projects` | GET, POST | Sync and list GitHub repos |
+| `/api/project/[owner]/[repo]` | GET, POST | Read or run AI analysis for a synced repo |
 | `/api/setup-status` | GET | Reports which env vars are configured |
 
-## Project Structure
+</details>
 
-```
+## Deploying to Vercel
+
+1. Import the repository into Vercel.
+2. Add the environment variables above under **Settings, Environment Variables**.
+3. Run `supabase/schema.sql` in your Supabase project.
+4. In Supabase, under **Authentication, URL Configuration**, set the Site URL and redirect URLs to
+   your Vercel domain so Google and GitHub sign-in return to the right place.
+
+> [!NOTE]
+> `vercel.json` schedules the scraper daily at 06:00 UTC (`0 6 * * *`), which works on the Hobby
+> plan. Hobby rejects any cron that runs more than once a day. On Pro you can tighten it, for
+> example to `*/30 * * * *`. The **Scrape** button always works on demand.
+
+## Project structure
+
+```text
 src/
-├── app/
-│   ├── (auth)/          # login, signup, forgot-password — shared auth layout
-│   ├── (app)/            # feed, saved, building, profile, problem/[id], project/[owner]/[repo]
-│   ├── onboarding/       # link-based or manual profile setup
-│   ├── auth/callback/    # OAuth + email-confirmation callback
-│   └── api/              # route handlers listed above
-├── components/            # UI components (feed cards, auth shell, Bo mascot, etc.)
-├── lib/                   # auth, supabase clients, gemini, scraper, pipeline, project analysis
-└── middleware.ts          # session refresh + auth/onboarding route guards
+  app/
+    (auth)/            login, signup, forgot-password
+    (app)/             feed, saved, building, profile, problem/[id], project/[owner]/[repo]
+    onboarding/        link-based or manual profile setup
+    auth/callback/     OAuth and email-confirmation callback
+    api/               route handlers listed above
+  components/          feed cards, app shell, auth screens, Bo mascot, session guard
+  lib/                 auth, Supabase clients, Gemini, scraper, pipeline, project analysis
+  middleware.ts        session refresh and auth and onboarding route guards
 supabase/
-└── schema.sql             # tables, RLS policies, and the get_random_problems() function
+  schema.sql           tables, RLS policies and the get_random_problems() function
+docs/
+  screenshots/         images used in this README
 ```
 
-## Screens
+## Scripts
 
-- **Landing** — hero with scattered problem cards and a live builder counter
-- **Login / Signup** — email + Google + GitHub, gated so an already-authenticated visitor is
-  redirected straight to the feed (or onboarding, if incomplete)
-- **Onboarding** — paste links for Gemini to auto-fill your profile, or step through stack →
-  domains → goal manually
-- **Feed** — personalized problem cards with source tags and live polling
-- **Problem Detail** — full context, "what's been tried," Gemini build ideas, raw source comparison
-- **Saved** — grid of bookmarked problems
-- **Building** — track problems through idea → MVP → shipped, with related discussion pulled in
-- **Profile** — stack, domains, experience, certifications, synced GitHub repos
-- **Project Analytics** — AI completeness score, competitor comparison, and gap analysis per repo
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+<div align="center">
+<br />
+<sub>Built by <a href="https://github.com/DhritiVaz">Dhriti Vaz</a>. Reddit, Hacker News, Gemini, Supabase.</sub>
+</div>

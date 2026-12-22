@@ -1,4 +1,4 @@
-import { getSupabase } from "./supabase";
+import { getSupabase, invalidateProblemsCache } from "./supabase";
 import type { BuildStage, OnboardingProfile, ProjectAnalysis, UserProject } from "./types";
 
 export async function refreshProblemBuilderStats(problemId: string): Promise<void> {
@@ -23,6 +23,7 @@ export async function refreshProblemBuilderStats(problemId: string): Promise<voi
     .from("problems")
     .update({ builders_count: building, builders_started_pct: pct })
     .eq("id", problemId);
+  invalidateProblemsCache();
 }
 
 export async function getUserProfile(userId: string): Promise<OnboardingProfile | null> {

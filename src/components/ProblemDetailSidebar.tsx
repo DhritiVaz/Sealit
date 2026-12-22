@@ -148,7 +148,7 @@ export function ProblemDetailSidebar({
           {problem.description}
         </p>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0EB] dark:bg-[#2B1A14] px-3 py-1 text-[11px] font-semibold text-[#FF4500]">
-          🔥 High real-world impact
+          High real-world impact
         </span>
       </SidebarCard>
 
@@ -183,7 +183,11 @@ export function ProblemDetailSidebar({
             title="Copy link"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-subtle text-sm transition-colors hover:border-border-strong hover:bg-surface"
           >
-            {copied ? "✓" : "🔗"}
+            {copied ? (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+            ) : (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5" /><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" /></svg>
+            )}
           </button>
           <a
             href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(problem.headline)}&url=${encodeURIComponent(shareUrl)}`}

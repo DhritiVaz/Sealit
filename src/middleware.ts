@@ -5,6 +5,7 @@ import { POST_SIGNUP_PATH } from "@/lib/auth-paths";
 const PROTECTED = ["/feed", "/building", "/saved", "/profile", "/project", "/problem"];
 const AUTH_PAGES = ["/login", "/signup", "/forgot-password"];
 const ONBOARDING_PATH = POST_SIGNUP_PATH;
+const ONBOARDED_COOKIE = "sealit_onboarded";
 
 async function needsOnboarding(
   supabase: ReturnType<typeof createServerClient>,
@@ -64,7 +65,23 @@ export async function middleware(request: NextRequest) {
   }
 
   if (user) {
-    const incomplete = await needsOnboarding(supabase, user.id);
+    // Remember "onboarding finished" per user so we don't query the database on every navigation.
+    const doneCookie = request.cookies.get(ONBOARDED_COOKIE)?.value;
+    let incomplete: boolean;
+    if (doneCookie === user.id) {
+      incomplete = false;
+    } else {
+      incomplete = await needsOnboarding(supabase, user.id);
+      if (!incomplete) {
+        supabaseResponse.cookies.set(ONBOARDED_COOKIE, user.id, {
+          httpOnly: true,
+          sameSite: "lax",
+          secure: process.env.NODE_ENV === "production",
+          path: "/",
+          maxAge: 60 * 60 * 24 * 30,
+        });
+      }
+    }
 
     // Authenticated but onboarding incomplete → force onboarding
     if (incomplete && isProtected) {
@@ -89,6 +106,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|auth/callback|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!api/|_next/static|_next/image|favicon.ico|auth/callback|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

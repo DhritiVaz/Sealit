@@ -16,6 +16,16 @@ import {
 } from "@/lib/user-client";
 import type { Problem } from "@/lib/types";
 
+// Remembered between visits so coming back to the feed renders instantly,
+// then quietly refreshes in the background.
+type FeedSnapshot = {
+  problems: Problem[];
+  savedIds: Set<string>;
+  buildingIds: Set<string>;
+  profile: { stack: string[]; domains: string[] } | null;
+};
+let feedSnapshot: FeedSnapshot | null = null;
+
 export default function FeedPage() {
   return <FeedContent />;
 }
@@ -23,23 +33,28 @@ export default function FeedPage() {
 function FeedContent() {
   const router = useRouter();
   const { selectedCategory } = useSidebar();
-  const [problems, setProblems] = useState<Problem[]>([]);
-  const [savedIds, setSavedIds] = useState<Set<string>>(new Set());
-  const [buildingIds, setBuildingIds] = useState<Set<string>>(new Set());
+  const [problems, setProblems] = useState<Problem[]>(feedSnapshot?.problems ?? []);
+  const [savedIds, setSavedIds] = useState<Set<string>>(feedSnapshot?.savedIds ?? new Set());
+  const [buildingIds, setBuildingIds] = useState<Set<string>>(feedSnapshot?.buildingIds ?? new Set());
   const [newProblem, setNewProblem] = useState<Problem | null>(null);
-  const [profile, setProfile] = useState<{ stack: string[]; domains: string[] } | null>(null);
+  const [profile, setProfile] = useState<{ stack: string[]; domains: string[] } | null>(
+    feedSnapshot?.profile ?? null
+  );
   const [search, setSearch] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [emptyMessage, setEmptyMessage] = useState<string | null>(null);
   const [scraping, setScraping] = useState(false);
   const [setupMissing, setSetupMissing] = useState<string[]>([]);
   const [actionError, setActionError] = useState<string | null>(null);
-  const knownIds = useRef<Set<string>>(new Set());
+  const knownIds = useRef<Set<string>>(
+    new Set((feedSnapshot?.problems ?? []).map((p) => p.id))
+  );
   const pollRef = useRef<ReturnType<typeof setInterval>>();
   const autoScrapeAttempted = useRef(false);
 
-  const loadProblems = useCallback(async (isInitial = false): Promise<Problem[]> => {
-    const res = await fetch("/api/problems");
+  const loadProblems = useCallback(async (isInitial = false, fresh = false): Promise<Problem[]> => {
+    // `fresh` busts the short-lived HTTP cache, e.g. right after a scrape.
+    const res = await fetch(fresh ? `/api/problems?t=${Date.now()}` : "/api/problems");
     const data = await res.json();
     const fetched: Problem[] = data.problems ?? [];
 
@@ -81,11 +96,11 @@ function FeedContent() {
       if (data.added?.length > 0) {
         setNewProblem(data.added[0] as Problem);
         setEmptyMessage(null);
-        await loadProblems();
+        await loadProblems(false, true);
         return;
       }
 
-      const currentProblems = await loadProblems();
+      const currentProblems = await loadProblems(false, true);
 
       if (currentProblems.length > 0) {
         setEmptyMessage(null);
@@ -124,30 +139,47 @@ function FeedContent() {
     }
   }, [loadProblems]);
 
+  // Keep the remembered feed in step with saves/builds made on this page.
+  useEffect(() => {
+    if (feedSnapshot && problems.length > 0) {
+      feedSnapshot = { ...feedSnapshot, problems, savedIds, buildingIds };
+    }
+  }, [problems, savedIds, buildingIds]);
+
   useEffect(() => {
     async function init() {
-      const [onboarding, setupRes] = await Promise.all([
+      // Fire every request at once instead of one after another.
+      // With a remembered feed, only add genuinely new problems instead of reshuffling.
+      const problemsPromise = loadProblems(!feedSnapshot);
+      const [onboarding, setupRes, saved, building] = await Promise.all([
         fetchUserProfile(),
-        fetch("/api/setup-status"),
+        fetch("/api/setup-status").catch(() => null),
+        fetchSavedProblems(),
+        fetchBuildingProjects(),
       ]);
 
-      if (onboarding) {
-        setProfile({ stack: onboarding.stack, domains: onboarding.domains });
-      }
+      const nextProfile = onboarding
+        ? { stack: onboarding.stack, domains: onboarding.domains }
+        : null;
+      if (nextProfile) setProfile(nextProfile);
 
-      if (setupRes.ok) {
+      if (setupRes?.ok) {
         const setup = await setupRes.json();
         setSetupMissing(setup.missing ?? []);
       }
 
-      const [saved, building] = await Promise.all([
-        fetchSavedProblems(),
-        fetchBuildingProjects(),
-      ]);
-      setSavedIds(new Set(saved.map((s) => s.id)));
-      setBuildingIds(new Set(building.map((b) => b.id)));
+      const nextSaved = new Set(saved.map((s) => s.id));
+      const nextBuilding = new Set(building.map((b) => b.id));
+      setSavedIds(nextSaved);
+      setBuildingIds(nextBuilding);
 
-      const initialProblems = await loadProblems(true);
+      const initialProblems = await problemsPromise;
+      feedSnapshot = {
+        problems: feedSnapshot?.problems ?? initialProblems,
+        savedIds: nextSaved,
+        buildingIds: nextBuilding,
+        profile: nextProfile,
+      };
 
       if (!autoScrapeAttempted.current) {
         autoScrapeAttempted.current = true;

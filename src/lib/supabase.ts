@@ -31,37 +31,84 @@ export function isSupabaseConfigured(): boolean {
   );
 }
 
-export async function fetchProblems(limit = 200): Promise<Problem[]> {
+// The feed only needs card fields. The heavy text columns (raw_post, context,
+// tried_before, gap_analysis) are loaded on the detail page via fetchProblemById.
+// Downloading them for every card made each feed load transfer ~2 MB from Supabase.
+const LIST_COLUMNS =
+  "id, headline, description, domain, difficulty, builders_count, builders_started_pct, source, source_url, time_estimate, tags, opportunity_score, created_at";
+
+// How many of the newest problems we sample from before shuffling for variety.
+const SAMPLE_POOL = 500;
+const LIST_TTL_MS = 30_000;
+
+let listCache: { at: number; limit: number; data: Problem[] } | null = null;
+let listInFlight: Promise<Problem[]> | null = null;
+
+/** Drop the cached feed so the next request sees new/updated problems immediately. */
+export function invalidateProblemsCache(): void {
+  listCache = null;
+}
+
+function shuffle<T>(items: T[]): T[] {
+  const all = [...items];
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [all[i], all[j]] = [all[j], all[i]];
+  }
+  return all;
+}
+
+async function loadProblemList(limit: number): Promise<Problem[]> {
   const client = getSupabase();
   if (!client) return [];
 
-  // Try the RPC function for true random ordering (requires schema migration)
-  const { data: rpcData, error: rpcError } = await client
-    .rpc("get_random_problems", { limit_count: limit });
-
-  if (!rpcError && Array.isArray(rpcData) && rpcData.length > 0) {
-    return rpcData as Problem[];
-  }
-
-  // Fallback: fetch a large page and shuffle in JS for variety on each refresh
-  const { data, error } = await client
+  let { data, error } = await client
     .from("problems")
-    .select("*")
+    .select(LIST_COLUMNS)
     .order("created_at", { ascending: false })
-    .limit(2000);
+    .limit(SAMPLE_POOL);
+
+  if (error) {
+    // Older databases may lack a newer column — fall back to everything.
+    const fallback = await client
+      .from("problems")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(SAMPLE_POOL);
+    data = fallback.data;
+    error = fallback.error;
+  }
 
   if (error) {
     console.error("Supabase fetch error:", error);
     return [];
   }
 
-  const all = (data ?? []) as Problem[];
-  // Fisher-Yates shuffle
-  for (let i = all.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [all[i], all[j]] = [all[j], all[i]];
+  // Card-only rows: the omitted text fields are filled so the Problem shape holds.
+  const rows = ((data ?? []) as unknown as Partial<Problem>[]).map(
+    (p) => ({ context: "", tried_before: "", raw_post: "", ...p }) as Problem
+  );
+  return shuffle(rows).slice(0, limit);
+}
+
+export async function fetchProblems(limit = 200): Promise<Problem[]> {
+  const now = Date.now();
+  if (listCache && listCache.limit === limit && now - listCache.at < LIST_TTL_MS) {
+    return listCache.data;
   }
-  return all.slice(0, limit);
+
+  // Share one in-flight request between concurrent callers.
+  if (!listInFlight) {
+    listInFlight = loadProblemList(limit)
+      .then((data) => {
+        if (data.length > 0) listCache = { at: Date.now(), limit, data };
+        return data;
+      })
+      .finally(() => {
+        listInFlight = null;
+      });
+  }
+  return listInFlight;
 }
 
 export async function fetchProblemById(id: string): Promise<Problem | null> {
@@ -109,6 +156,7 @@ export async function insertProblem(
         console.error("Supabase insert error (fallback):", e2);
         return { problem: null, error: e2.message };
       }
+      invalidateProblemsCache();
       return { problem: fallback as Problem, error: null };
     }
 
@@ -116,6 +164,7 @@ export async function insertProblem(
     return { problem: null, error: error.message };
   }
 
+  invalidateProblemsCache();
   return { problem: data as Problem, error: null };
 }
 

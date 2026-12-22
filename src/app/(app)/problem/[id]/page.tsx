@@ -297,7 +297,7 @@ export default function ProblemDetailPage() {
                   {stackUsed.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-surface/80 px-2.5 py-0.5 text-[10px] font-semibold text-primary"
+                      className="rounded-full bg-surface px-2.5 py-0.5 text-[10px] font-semibold text-primary"
                     >
                       {tech}
                     </span>
@@ -337,7 +337,7 @@ export default function ProblemDetailPage() {
 
           <button
             onClick={handleBuild}
-            className="mb-8 w-full rounded-xl bg-foreground py-4 text-[16px] font-bold text-white transition-opacity hover:opacity-90"
+            className="mb-8 w-full rounded-xl bg-foreground py-4 text-[16px] font-bold text-background transition-opacity hover:opacity-90"
           >
             {building ? "View build tracker →" : "I'm building this"}
           </button>
